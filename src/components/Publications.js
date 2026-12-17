@@ -70,11 +70,10 @@ const Publications = () => {
             align="center"
             gutterBottom
             sx={{
-              background: 'linear-gradient(45deg, #00e5ff 30%, #7c4dff 90%)',
+              background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              mb: 2,
-              fontWeight: 800
+              mb: 2
             }}
           >
             Publications
@@ -147,7 +146,7 @@ const Publications = () => {
                 <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.7)', mb: 1 }}>
                   {pub.authors}
                 </Typography>
-                <Typography variant="caption" display="block" sx={{ color: 'rgba(255,255,255,0.5)', mb: 2 }}>
+                <Typography variant="caption" display="block" sx={{ color: 'rgba(255,255,255,0.68)', mb: 2 }}>
                   {pub.venue}
                 </Typography>
 
