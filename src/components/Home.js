@@ -91,7 +91,7 @@ function Home() {
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
         <Grid container spacing={{ xs: 5, md: 4 }} alignItems="center">
           {/* 左：名前と紹介 */}
-          <Grid item xs={12} md={6}>
+          <Grid item xs={12} md={5}>
             <EntryAnimation />
 
             <Typography
@@ -175,7 +175,7 @@ function Home() {
           </Grid>
 
           {/* 右：写真のカルーセル */}
-          <Grid item xs={12} md={6}>
+          <Grid item xs={12} md={7}>
             <PhotoCarousel
               images={slideImages}
               positions={slidePositions}

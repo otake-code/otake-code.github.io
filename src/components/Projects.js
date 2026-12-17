@@ -69,7 +69,7 @@ const Projects = () => {
                   sx={{
                     height: '100%',
                     display: 'flex',
-                    flexDirection: 'column',
+                    flexDirection: 'row',
                     background: 'var(--surface)',
                     backdropFilter: 'blur(10px)',
                     border: '1px solid var(--border)',
@@ -78,28 +78,20 @@ const Projects = () => {
                     boxShadow: 'none',
                   }}
                 >
-                  <Box sx={{ overflow: 'hidden', position: 'relative' }}>
+                  {/* 縦長（2:3）のイラストなので、左に縦長のまま全体を見せる */}
+                  <Box sx={{ width: { xs: '38%', sm: '40%' }, flexShrink: 0, alignSelf: 'flex-start', aspectRatio: '2 / 3', borderRight: '1px solid var(--border)' }}>
                     <CardMedia
                       component="img"
-                      height="205"
                       image={proj.image}
                       alt={proj.title}
-                    />
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        background: 'linear-gradient(to top, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 45%)',
-                        pointerEvents: 'none'
-                      }}
+                      loading="lazy"
+                      sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                   </Box>
 
-                  <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
-                    <Typography variant="h5" gutterBottom fontWeight="bold" sx={{ color: 'var(--text)' }}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, minWidth: 0 }}>
+                  <CardContent sx={{ flexGrow: 1, p: { xs: 2, sm: 2.5 } }}>
+                    <Typography variant="h5" gutterBottom fontWeight="bold" sx={{ color: 'var(--text)', fontSize: { xs: '1.1rem', sm: '1.4rem' } }}>
                       {proj.title}
                     </Typography>
                     <Box sx={{ mb: 2, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -112,7 +104,7 @@ const Projects = () => {
                     </Typography>
                   </CardContent>
 
-                  <CardActions sx={{ p: 2.5, pt: 0 }}>
+                  <CardActions sx={{ p: { xs: 2, sm: 2.5 }, pt: 0 }}>
                     <Button
                       variant="outlined"
                       startIcon={<GitHubIcon />}
@@ -136,6 +128,7 @@ const Projects = () => {
                       Demo
                     </Button> */}
                   </CardActions>
+                  </Box>
                 </Card>
               </motion.div>
             </Grid>
