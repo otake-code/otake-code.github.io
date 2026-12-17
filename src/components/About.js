@@ -2,6 +2,8 @@
 import React, { useRef } from 'react';
 import { Box, Typography, Container, Grid, Paper, Button } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import ThreeSixtyIcon from '@mui/icons-material/ThreeSixty';
+import Tag from './Tag';
 import { motion } from 'framer-motion';
 
 const About = () => {
@@ -82,7 +84,13 @@ const About = () => {
                 {/* 3D Card Container */}
                   <Box
                     onClick={handleCardClick}
+                    role="button"
+                    tabIndex={0}
+                    aria-label="アバターを裏返して GitHub へのリンクを表示"
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setRotateY((prev) => prev - (360 + 180)); setIsFlipped((f) => !f); } }}
                     sx={{
+                      '&:hover .avatar-hint, &:focus-visible .avatar-hint': { background: 'rgba(0, 0, 0, 0.8)' },
+                      '&:focus-visible': { outline: '2px solid var(--accent)', outlineOffset: 8, borderRadius: '50%' },
                       position: 'relative',
                       width: '100%',
                       maxWidth: 320,
@@ -151,23 +159,32 @@ const About = () => {
                           transition: 'filter 0.3s ease',
                         }}
                       />
-                      <Typography
-                        variant="caption"
+                      <Box
+                        className="avatar-hint"
                         sx={{
                           position: 'absolute',
-                          bottom: 10,
+                          bottom: 14,
                           left: '50%',
                           transform: 'translateX(-50%)',
-                          color: 'rgba(255,255,255,0.85)',
-                          textShadow: '0 2px 4px rgba(0,0,0,0.8)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 0.5,
+                          px: 1.5,
+                          py: 0.5,
+                          borderRadius: 10,
+                          background: 'rgba(0, 0, 0, 0.6)',
+                          color: '#fff',
+                          fontSize: '0.8rem',
+                          fontWeight: 600,
                           pointerEvents: 'none',
                           zIndex: 2,
-                          width: '100%',
-                          textAlign: 'center'
+                          whiteSpace: 'nowrap',
+                          transition: 'background 0.2s ease',
                         }}
                       >
-                        Click to Spin
-                      </Typography>
+                        <ThreeSixtyIcon sx={{ fontSize: 16 }} />
+                        押して裏返す
+                      </Box>
                     </Box>
 
                     {/* Back Face */}
@@ -259,23 +276,9 @@ const About = () => {
                   趣味は写真撮影と旅行です。<br />
                 </Typography>
 
-                <Box sx={{ mt: 2, display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
+                <Box sx={{ mt: 2, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                   {['Vision & Language', 'Deep Learning', 'Web Development'].map((tag) => (
-                    <Box
-                      key={tag}
-                      sx={{
-                        px: 2,
-                        py: 0.8,
-                        borderRadius: 10,
-                        background: 'var(--surface)',
-                        border: '1px solid var(--border-strong)',
-                        color: 'var(--text-muted)',
-                        fontSize: '0.85rem',
-                        fontWeight: 600
-                      }}
-                    >
-                      {tag}
-                    </Box>
+                    <Tag key={tag}>{tag}</Tag>
                   ))}
                 </Box>
 

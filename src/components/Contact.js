@@ -3,6 +3,7 @@ import React from 'react';
 import { Box, Typography, Container, Paper, Grid, Button } from '@mui/material';
 import { motion } from 'framer-motion';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import NorthEastIcon from '@mui/icons-material/NorthEast';
 import EmailIcon from '@mui/icons-material/Email';
 
 const Contact = () => {
@@ -84,6 +85,7 @@ const Contact = () => {
                   variant="outlined"
                   size="large"
                   startIcon={<GitHubIcon />}
+                  endIcon={<NorthEastIcon />}
                   href="https://github.com/otake-code"
                   target="_blank"
                   rel="noopener noreferrer"

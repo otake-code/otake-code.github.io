@@ -2,7 +2,8 @@
 import React, { useState } from 'react';
 import { Box, Typography, Button, Container } from '@mui/material';
 import { motion } from 'framer-motion';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import NorthEastIcon from '@mui/icons-material/NorthEast';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
@@ -24,6 +25,13 @@ function Home() {
   const [openGallery, setOpenGallery] = useState(false);
   const handleOpenGallery = () => setOpenGallery(true);
   const handleCloseGallery = () => setOpenGallery(false);
+
+  // ヒーローの枠付きボタン（写真の上なので白系で固定）
+  const outlinedSx = {
+    color: 'white',
+    borderColor: 'rgba(255,255,255,0.45)',
+    '&:hover': { borderColor: 'white', background: 'rgba(255,255,255,0.08)' },
+  };
 
   const scrollToSection = (sectionId) => {
     const section = document.getElementById(sectionId);
@@ -118,7 +126,7 @@ function Home() {
               variant="contained"
               size="large"
               onClick={() => scrollToSection('projects')}
-              endIcon={<ArrowForwardIcon />}
+              endIcon={<ArrowDownwardIcon />}
               sx={{ background: hero.accent, color: '#24211d', '&:hover': { background: '#f4ecdf' } }}
             >
               Projects
@@ -128,26 +136,30 @@ function Home() {
               size="large"
               onClick={() => scrollToSection('publications')}
               startIcon={<ArticleOutlinedIcon />}
-              sx={{ color: 'white', borderColor: 'rgba(255,255,255,0.3)' }}
+              endIcon={<ArrowDownwardIcon />}
+              sx={outlinedSx}
             >
               Publications
             </Button>
             <Button
-              variant="text"
+              variant="outlined"
               size="large"
               href="https://github.com/otake-code"
               target="_blank"
               rel="noopener noreferrer"
               startIcon={<GitHubIcon />}
-              sx={{ color: 'white' }}
+              endIcon={<NorthEastIcon />}
+              sx={outlinedSx}
             >
               GitHub
             </Button>
             <Button
+              variant="outlined"
               size="large"
               onClick={handleOpenGallery}
+              aria-haspopup="dialog"
               startIcon={<PhotoLibraryOutlinedIcon />}
-              sx={{ color: hero.muted }}
+              sx={outlinedSx}
             >
               Gallery
             </Button>

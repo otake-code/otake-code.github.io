@@ -1,6 +1,6 @@
 // src/components/Skills.js
 import React from 'react';
-import { Box, Typography, Grid, Container, Paper, Tooltip } from '@mui/material';
+import { Box, Typography, Grid, Container, Paper } from '@mui/material';
 import { motion } from 'framer-motion';
 import { useColorMode } from '../colorMode';
 
@@ -16,7 +16,7 @@ const coreSkills = [
   { name: 'Linux', icon: icon('linux.svg'), description: 'サーバー運用・開発環境構築として常用' },
 ];
 
-// そのほかのスキル（チップで一覧表示、説明はツールチップ）
+// そのほかのスキル（アイコンと名前だけの一覧。押せる部品に見えないよう枠は付けない）
 const otherSkills = [
   {
     category: 'Data & Tools',
@@ -120,8 +120,8 @@ const Skills = () => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 2,
-                    background: 'var(--accent-soft)',
-                    border: '1px solid var(--accent-border)',
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
                     borderRadius: 3,
                   }}
                 >
@@ -145,35 +145,22 @@ const Skills = () => {
               <Typography variant="h6" component="h3" sx={{ mb: 1.5, borderLeft: '4px solid var(--border-strong)', pl: 2, fontWeight: 600, color: 'text.secondary' }}>
                 {group.category}
               </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2.5, rowGap: 1.25 }}>
                 {group.items.map((skill) => (
-                  <Tooltip key={skill.name} title={skill.description} arrow enterTouchDelay={0}>
-                    <Box
-                      tabIndex={0}
-                      sx={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 1,
-                        px: 1.5,
-                        py: 0.75,
-                        borderRadius: 10,
-                        background: 'var(--surface)',
-                        border: '1px solid var(--border)',
-                        fontSize: '0.9rem',
-                        fontWeight: 600,
-                        cursor: 'default',
-                        transition: 'border-color 0.2s ease, background 0.2s ease',
-                        '&:hover, &:focus-visible': {
-                          borderColor: 'var(--accent-border)',
-                          background: 'var(--accent-soft)',
-                          outline: 'none',
-                        },
-                      }}
-                    >
-                      <SkillIcon skill={skill} size={20} />
-                      {skill.name}
-                    </Box>
-                  </Tooltip>
+                  <Box
+                    key={skill.name}
+                    sx={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 0.75,
+                      color: 'var(--text)',
+                      fontSize: '0.92rem',
+                      fontWeight: 500,
+                    }}
+                  >
+                    <SkillIcon skill={skill} size={18} />
+                    {skill.name}
+                  </Box>
                 ))}
               </Box>
             </Grid>

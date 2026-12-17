@@ -1,8 +1,10 @@
 // src/components/Projects.js
 import React from 'react';
-import { Box, Typography, Container, Grid, Card, CardContent, CardMedia, CardActions, Button, Chip } from '@mui/material';
+import { Box, Typography, Container, Grid, Card, CardContent, CardMedia, CardActions, Button } from '@mui/material';
 import { motion } from 'framer-motion';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import NorthEastIcon from '@mui/icons-material/NorthEast';
+import Tag from './Tag';
 
 const projects = [
   {
@@ -73,12 +75,7 @@ const Projects = () => {
                     border: '1px solid var(--border)',
                     borderRadius: 4,
                     overflow: 'hidden',
-                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                    '&:hover': {
-                      transform: 'translateY(-4px)',
-                      boxShadow: '0 12px 28px var(--shadow)',
-                      border: '1px solid var(--accent-border)',
-                    }
+                    boxShadow: 'none',
                   }}
                 >
                   <Box sx={{ overflow: 'hidden', position: 'relative' }}>
@@ -87,9 +84,6 @@ const Projects = () => {
                       height="205"
                       image={proj.image}
                       alt={proj.title}
-                      sx={{
-
-                      }}
                     />
                     <Box
                       sx={{
@@ -110,16 +104,7 @@ const Projects = () => {
                     </Typography>
                     <Box sx={{ mb: 2, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                       {proj.tags && proj.tags.map((tag) => (
-                        <Chip
-                          key={tag}
-                          label={tag}
-                          size="small"
-                          sx={{
-                            backgroundColor: 'var(--surface)',
-                            color: 'var(--text-muted)',
-                            border: '1px solid var(--border-strong)'
-                          }}
-                        />
+                        <Tag key={tag}>{tag}</Tag>
                       ))}
                     </Box>
                     <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7, whiteSpace: 'pre-line' }}>
@@ -131,6 +116,7 @@ const Projects = () => {
                     <Button
                       variant="outlined"
                       startIcon={<GitHubIcon />}
+                      endIcon={<NorthEastIcon sx={{ fontSize: '1rem !important' }} />}
                       href={proj.link}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -140,7 +126,7 @@ const Projects = () => {
                         '&:hover': { borderColor: 'var(--accent)', background: 'var(--accent-soft)' },
                       }}
                     >
-                      View Code
+                      GitHub で見る
                     </Button>
                     {/* <Button
                       variant="outlined"

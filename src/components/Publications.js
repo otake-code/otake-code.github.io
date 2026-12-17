@@ -84,7 +84,7 @@ const Publications = () => {
 
         <Typography variant="h5" component="h3" sx={{ mb: 3, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 1.5 }}>
           国内会議
-          <Box component="span" sx={{ color: 'primary.main', fontSize: '0.85rem', px: 1.2, py: 0.4, borderRadius: 10, background: 'var(--accent-soft)', border: '1px solid var(--accent-border)' }}>
+          <Box component="span" sx={{ color: 'var(--text-subtle)', fontSize: '0.95rem', fontWeight: 500 }}>
             {publications.length}件
           </Box>
         </Typography>
@@ -119,11 +119,6 @@ const Publications = () => {
                   backdropFilter: 'blur(10px)',
                   border: '1px solid var(--border)',
                   borderRadius: 4,
-                  transition: 'border-color 0.25s ease, background 0.25s ease',
-                  '&:hover': {
-                    borderColor: 'var(--accent-border)',
-                    background: 'var(--surface-strong)'
-                  },
                   '&::before': {
                     content: '""',
                     position: 'absolute',
@@ -157,10 +152,11 @@ const Publications = () => {
                       display: 'inline-flex',
                       alignItems: 'center',
                       color: 'var(--accent)',
-                      textDecoration: 'none',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: '3px',
                       fontWeight: 600,
                       '&:hover': {
-                        textDecoration: 'underline'
+                        color: 'var(--accent-hover)'
                       }
                     }}
                   >
