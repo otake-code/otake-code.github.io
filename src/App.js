@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
-import { motion } from 'framer-motion';
 import Header from './components/Header';
 import Home from './components/Home';
 import About from './components/About';
@@ -13,22 +12,14 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import InteractiveBackground from './components/InteractiveBackground';
 import ScrollToTop from './components/ScrollToTop';
-import EntryAnimation from './components/EntryAnimation';
 import theme from './theme';
 
 function App() {
-  const [showEntry, setShowEntry] = useState(true);
-
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      {showEntry && <EntryAnimation onComplete={() => setShowEntry(false)} />}
       <ScrollToTop />
       <Box
-        component={motion.div}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.0 }}
         sx={{
           display: 'flex',
           flexDirection: 'column',
@@ -75,8 +66,8 @@ function App() {
         <Box sx={{ zIndex: 1, paddingTop: '80px' }}>
           <Home />
           <About />
-          <Skills />
           <Projects />
+          <Skills />
           <Publications />
           <Contact />
         </Box>

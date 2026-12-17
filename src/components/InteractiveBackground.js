@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { motion, useSpring, useMotionValue } from 'framer-motion';
 import { useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';

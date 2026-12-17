@@ -2,7 +2,7 @@
 import React, { useRef } from 'react';
 import { Box, Typography, Container, Grid, Paper, Button } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 const About = () => {
   const [isFlipped, setIsFlipped] = React.useState(false);
@@ -42,7 +42,7 @@ const About = () => {
       ref={containerRef}
       sx={{
         position: 'relative',
-        py: 8,
+        py: { xs: 6, md: 7 },
         overflow: 'hidden'
       }}
     >
@@ -61,7 +61,7 @@ const About = () => {
               background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              mb: 8
+              mb: { xs: 5, md: 6 }
             }}
           >
             About Me
@@ -69,7 +69,7 @@ const About = () => {
         </motion.div>
 
         {/* Reverted to Grid Layout with Center Alignment */}
-        <Grid container spacing={6} alignItems="center">
+        <Grid container spacing={{ xs: 5, md: 6 }} alignItems="center">
 
           {/* Linked Icon Button (Avatar) - LEFT side */}
           <Grid item xs={12} md={5}>
@@ -94,7 +94,7 @@ const About = () => {
                     sx={{
                       position: 'relative',
                       width: '100%',
-                      maxWidth: 350,
+                      maxWidth: 320,
                       margin: '0 auto',
                       perspective: '1500px',
                       cursor: 'pointer',
@@ -248,7 +248,7 @@ const About = () => {
             <Paper
                 elevation={0}
                 sx={{
-                  p: 3,
+                  p: { xs: 2.5, md: 3 },
                   background: 'rgba(19, 47, 76, 0.4)',
                   backdropFilter: 'blur(10px)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -262,11 +262,11 @@ const About = () => {
                   Gifu University Student | Researcher
                 </Typography>
                 <Typography variant="body1" paragraph sx={{ lineHeight: 1.8, fontSize: '1rem', mb: 2 }}>
-                  情報系専攻の岡田です．Vision＆Languageの研究に取り組んでいます．<br />
-                  最新のAI技術を活用した、実世界の問題解決に興味があります．
+                  情報系専攻の岡田です。Vision &amp; Languageの研究に取り組んでいます。<br />
+                  最新のAI技術を活用した、実世界の問題解決に興味があります。
                 </Typography>
                 <Typography variant="body1" paragraph sx={{ lineHeight: 1.8, fontSize: '1rem', mb: 3 }}>
-                  趣味は写真撮影と旅行です．<br />
+                  趣味は写真撮影と旅行です。<br />
                 </Typography>
 
                 <Box sx={{ mt: 2, display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
@@ -290,7 +290,7 @@ const About = () => {
                 </Box>
 
                 {/* Timeline Section */}
-                <Box sx={{ mt: 4 }}>
+                <Box sx={{ mt: 3 }}>
                   <Typography variant="h6" color="primary" gutterBottom sx={{ mb: 2, fontWeight: 'bold', fontSize: '1.1rem' }}>
                     Education & Experience
                   </Typography>
@@ -312,7 +312,7 @@ const About = () => {
                         org: '岐阜大学 – 工学部 電気電子・情報工学科 情報コース'
                       }
                     ].map((item, index) => (
-                      <Box key={index} sx={{ mb: 3, position: 'relative' }}>
+                      <Box key={index} sx={{ mb: 2.5, position: 'relative' }}>
                         {/* Dot */}
                         <Box
                           sx={{

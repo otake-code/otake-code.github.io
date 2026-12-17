@@ -1,10 +1,37 @@
 // src/components/Publications.js
 import React from 'react';
-import { Box, Typography, Container, Paper, Link, Divider } from '@mui/material';
+import { Box, Typography, Container, Paper, Link } from '@mui/material';
 import { motion } from 'framer-motion';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 
 const publications = [
+  {
+    title: '構造化判断根拠データを用いた視覚言語モデルによる木目官能検査の自動化',
+    authors: (
+      <>
+        <Typography component="span" sx={{ fontWeight: 'bold', color: '#00e5ff' }}>
+          岡田壮央
+        </Typography>
+        ，高井鉄馬，加藤邦人，寺田和憲，篠井暖，塩澤安生
+      </>
+    ),
+    venue: '画像の認識・理解シンポジウム MIRU2026, IS3-191',
+    year: '2026.8.6',
+  },
+  {
+    title: '視覚言語モデルによる汎用外観検査の性能向上',
+    authors: (
+      <>
+        土田裕登，表英輝，林良和，上野詩翔，加藤邦人，大澤紘作，鈴木拓実，野村秀一朗，佐々崚介，颯田幹都，桝岡篤人，
+        <Typography component="span" sx={{ fontWeight: 'bold', color: '#00e5ff' }}>
+          岡田壮央
+        </Typography>
+        ，髙井鉄馬，早﨑雅人，満仲香苗，梁瀬和哉
+      </>
+    ),
+    venue: '第30回知能メカトロニクスワークショップ iMec2025, IM4-1, pp.128-135',
+    year: '2025.9.16',
+  },
   {
     title: '特定ドメインにおける視覚言語モデルによる欠陥検出精度評価',
     authors: (
@@ -26,17 +53,17 @@ const Publications = () => {
     <Box
       id="publications"
       sx={{
-        py: 8,
+        py: { xs: 6, md: 7 },
         position: 'relative',
         zIndex: 1
       }}
     >
       <Container maxWidth="md">
         <motion.div
-           initial={{ opacity: 0, y: 30 }}
+           initial={{ opacity: 0, y: 16 }}
            whileInView={{ opacity: 1, y: 0 }}
            viewport={{ once: true }}
-           transition={{ duration: 0.6 }}
+           transition={{ duration: 0.4 }}
         >
           <Typography
             variant="h2"
@@ -46,7 +73,7 @@ const Publications = () => {
               background: 'linear-gradient(45deg, #00e5ff 30%, #7c4dff 90%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              mb: 6,
+              mb: 2,
               fontWeight: 800
             }}
           >
@@ -54,40 +81,52 @@ const Publications = () => {
           </Typography>
         </motion.div>
 
-        <Box sx={{ position: 'relative' }}>
-          {/* Vertical line for timeline effect */}
+        <Typography align="center" color="text.secondary" sx={{ mb: 5 }}>
+          視覚言語モデルと外観検査に関する研究業績
+        </Typography>
+
+        <Typography variant="h5" component="h3" sx={{ mb: 3, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          国内会議
+          <Box component="span" sx={{ color: 'primary.main', fontSize: '0.85rem', px: 1.2, py: 0.4, borderRadius: 10, background: 'rgba(0, 229, 255, 0.1)', border: '1px solid rgba(0, 229, 255, 0.25)' }}>
+            {publications.length}件
+          </Box>
+        </Typography>
+
+        <Box sx={{ position: 'relative', pl: { xs: 2.5, sm: 4 } }}>
           <Box
             sx={{
               position: 'absolute',
-              left: { xs: 20, md: '50%' },
+              left: 0,
               top: 0,
               bottom: 0,
               width: '2px',
               background: 'linear-gradient(180deg, rgba(0,229,255,0) 0%, rgba(0,229,255,0.5) 15%, rgba(124,77,255,0.5) 85%, rgba(124,77,255,0) 100%)',
-              transform: { md: 'translateX(-50%)' }
             }}
           />
 
           {publications.map((pub, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, x: idx % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
             >
               <Paper
                 elevation={0}
                 sx={{
-                  p: 4,
-                  mb: 6,
-                  ml: { xs: 8, md: 0 }, // Mobile: shift right of timeline
+                  p: { xs: 2.5, sm: 3 },
+                  mb: 2.5,
                   position: 'relative',
-                  background: 'rgba(10, 25, 41, 0.6)',
+                  background: 'rgba(19, 47, 76, 0.38)',
                   backdropFilter: 'blur(10px)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: 4,
-                  overflow: 'hidden',
+                  transition: 'border-color 0.25s ease, background 0.25s ease',
+                  '&:hover': {
+                    borderColor: 'rgba(0, 229, 255, 0.35)',
+                    background: 'rgba(19, 47, 76, 0.55)'
+                  },
                   '&::before': {
                     content: '""',
                     position: 'absolute',
@@ -96,25 +135,12 @@ const Publications = () => {
                     width: '4px',
                     height: '100%',
                     background: 'linear-gradient(180deg, #00e5ff, #7c4dff)'
-                  },
-                  // Timeline dot
-                  '&::after': {
-                    content: '""',
-                    position: 'absolute',
-                    top: '50%',
-                    left: { xs: '-51px', md: idx % 2 === 0 ? 'auto' : '-65px' },
-                    right: { xs: 'auto', md: idx % 2 === 0 ? '-65px' : 'auto' },
-                    width: '16px',
-                    height: '16px',
-                    borderRadius: '50%',
-                    background: '#0a1929',
-                    border: '3px solid #00e5ff',
-                    transform: 'translateY(-50%)',
-                    zIndex: 2,
-                    boxShadow: '0 0 10px rgba(0, 229, 255, 0.5)'
                   }
                 }}
               >
+                <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 700, letterSpacing: '0.08em' }}>
+                  {pub.year}
+                </Typography>
                 <Typography variant="h6" gutterBottom sx={{ color: 'white', fontWeight: 700 }}>
                   {pub.title}
                 </Typography>
@@ -122,7 +148,7 @@ const Publications = () => {
                   {pub.authors}
                 </Typography>
                 <Typography variant="caption" display="block" sx={{ color: 'rgba(255,255,255,0.5)', mb: 2 }}>
-                  {pub.venue}, {pub.year}
+                  {pub.venue}
                 </Typography>
 
                 {pub.link && (
@@ -142,7 +168,7 @@ const Publications = () => {
                       }
                     }}
                   >
-                    View Paper <OpenInNewIcon sx={{ fontSize: 16, ml: 0.5 }} />
+                    発表ページ <OpenInNewIcon sx={{ fontSize: 16, ml: 0.5 }} />
                   </Link>
                 )}
               </Paper>

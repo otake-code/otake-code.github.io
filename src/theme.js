@@ -5,7 +5,7 @@ const theme = createTheme({
     mode: 'dark',
     primary: {
       main: '#00e5ff', // Cyan accent
-      light: '#5ffff',
+      light: '#5fffff',
       dark: '#00b2cc',
     },
     secondary: {
@@ -27,17 +27,17 @@ const theme = createTheme({
     h1: {
       fontFamily: '"Outfit", sans-serif',
       fontWeight: 800,
-      fontSize: '2.5rem',
+      fontSize: '2.25rem',
       '@media (min-width:600px)': {
-        fontSize: '4rem',
+        fontSize: '3.5rem',
       },
     },
     h2: {
       fontFamily: '"Outfit", sans-serif',
       fontWeight: 700,
-      fontSize: '2rem',
+      fontSize: '1.85rem',
       '@media (min-width:600px)': {
-        fontSize: '2.75rem',
+        fontSize: '2.35rem',
       },
     },
     h3: {
@@ -51,7 +51,7 @@ const theme = createTheme({
     h4: {
       fontFamily: '"Outfit", sans-serif',
       fontWeight: 600,
-      fontSize: '1.5rem',
+      fontSize: '1.3rem',
     },
     h5: {
       fontFamily: '"Outfit", sans-serif',

@@ -3,8 +3,12 @@ import React, { useState } from 'react';
 import { Box, Typography, Button, Container } from '@mui/material';
 import { motion } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import SlideShow from './SlideShow';
 import MyGallery from './MyGallery';
+import EntryAnimation from './EntryAnimation';
 
 function Home() {
   const slideImages = [
@@ -18,13 +22,26 @@ function Home() {
   const handleOpenGallery = () => setOpenGallery(true);
   const handleCloseGallery = () => setOpenGallery(false);
 
+  const scrollToSection = (sectionId) => {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    const headerOffset = 80;
+    const elementPosition = section.getBoundingClientRect().top;
+    window.scrollTo({
+      top: elementPosition + window.pageYOffset - headerOffset,
+      behavior: 'smooth'
+    });
+  };
+
   return (
     <Box
       id="home"
       sx={{
         position: 'relative',
         width: '100vw',
-        height: '100vh',
+        minHeight: { xs: 'calc(100svh - 80px)', md: 'calc(100vh - 80px)' },
+        py: { xs: 5, md: 4 },
         overflow: 'hidden',
         display: 'flex',
         alignItems: 'center',
@@ -47,28 +64,17 @@ function Home() {
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 1, x: 0 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: 'easeOut' }}
         >
-          <Typography
-            variant="h6"
-            sx={{
-              color: 'primary.main',
-              fontWeight: 700,
-              letterSpacing: 2,
-              mb: 2,
-              textTransform: 'uppercase'
-            }}
-          >
-            Portfolio
-          </Typography>
+          <EntryAnimation />
 
             <Typography
               variant="h1"
               sx={{
                 color: 'white',
-                fontSize: { xs: '2.5rem', md: '4rem' },
+                fontSize: { xs: '2.25rem', md: '3.5rem' },
                 fontWeight: 900,
                 lineHeight: 1.1,
                 mb: 1,
@@ -85,47 +91,59 @@ function Home() {
             </Typography>
 
             <Typography
-              variant="h5"
+              variant="h6"
               sx={{
-                color: 'text.secondary',
-                maxWidth: '600px',
+                color: 'primary.main',
+                maxWidth: '720px',
                 mt: 2,
-                mb: 3,
+                mb: 1,
                 lineHeight: 1.6,
-                fontWeight: 400
+                fontWeight: 700
               }}
             >
-            A student based in Gifu Univ. <br />
-            Exploring the world of code, one line at a time.
-          </Typography>
+              VLM × 外観検査を研究中
+            </Typography>
 
-          <Box sx={{ display: 'flex', gap: 2 }}>
+            <Typography sx={{ color: 'text.secondary', mb: 3, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
+              岐阜大学大学院 自然科学技術研究科｜修士課程
+            </Typography>
+
+          <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
             <Button
               variant="contained"
               size="large"
-              onClick={() => {
-                const section = document.getElementById('projects');
-                if (section) {
-                  const headerOffset = 80;
-                  const elementPosition = section.getBoundingClientRect().top;
-                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                  window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                  });
-                }
-              }}
+              onClick={() => scrollToSection('projects')}
               endIcon={<ArrowForwardIcon />}
             >
-              View Projects
+              Projects
             </Button>
             <Button
               variant="outlined"
               size="large"
-              onClick={handleOpenGallery}
+              onClick={() => scrollToSection('publications')}
+              startIcon={<ArticleOutlinedIcon />}
               sx={{ color: 'white', borderColor: 'rgba(255,255,255,0.3)' }}
             >
-              View Gallery
+              Publications
+            </Button>
+            <Button
+              variant="text"
+              size="large"
+              href="https://github.com/otake-code"
+              target="_blank"
+              rel="noopener noreferrer"
+              startIcon={<GitHubIcon />}
+              sx={{ color: 'white' }}
+            >
+              GitHub
+            </Button>
+            <Button
+              size="large"
+              onClick={handleOpenGallery}
+              startIcon={<PhotoLibraryOutlinedIcon />}
+              sx={{ color: 'text.secondary' }}
+            >
+              Gallery
             </Button>
           </Box>
         </motion.div>

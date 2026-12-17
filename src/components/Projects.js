@@ -3,12 +3,11 @@ import React from 'react';
 import { Box, Typography, Container, Grid, Card, CardContent, CardMedia, CardActions, Button, Chip } from '@mui/material';
 import { motion } from 'framer-motion';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import LaunchIcon from '@mui/icons-material/Launch';
 
 const projects = [
   {
     title: 'カフェ提案アプリ',
-    description: '生成AIを用いて個人の好みに合わせたカフェを提案。\nHackAichi 2024で審査員賞を受賞🏆',
+    description: '生成AIを用いて、個人の好みに合わせたカフェを提案。\nHack Aichi 2024 審査員賞を受賞。',
 
     image: `${process.env.PUBLIC_URL}/images/project-cafe.png`,
     link: 'https://github.com/otake-code/HackAichi',
@@ -16,7 +15,7 @@ const projects = [
   },
   {
     title: '高齢者検知システム',
-    description: '徘徊高齢者が外出しようとしたら顔を検知して、ドアを施錠＆家族に通知を実行',
+    description: '顔認識によって高齢者の外出を検知し、ドアの施錠と家族への通知を行うシステム。',
     image: `${process.env.PUBLIC_URL}/images/project-elder.png`,
     link: 'https://github.com/otake-code/facial-recognition-system',
     tags: ['Python', 'OpenCV', 'Raspberry Pi']
@@ -28,16 +27,16 @@ const Projects = () => {
     <Box
       id="projects"
       sx={{
-        py: 8,
+        py: { xs: 6, md: 7 },
         position: 'relative'
       }}
     >
       <Container maxWidth="lg">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.4 }}
         >
           <Typography
             variant="h2"
@@ -47,21 +46,24 @@ const Projects = () => {
               background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              mb: 6
+              mb: 5
             }}
           >
             Projects
           </Typography>
+          <Typography align="center" color="text.secondary" sx={{ mt: -3.5, mb: 5 }}>
+            研究外で取り組んだ開発プロジェクト
+          </Typography>
         </motion.div>
 
-        <Grid container spacing={4}>
+        <Grid container spacing={3}>
           {projects.map((proj, idx) => (
             <Grid item xs={12} md={6} key={idx}>
               <motion.div
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
               >
                 <Card
                   sx={{
@@ -84,7 +86,7 @@ const Projects = () => {
                   <Box sx={{ overflow: 'hidden', position: 'relative' }}>
                     <CardMedia
                       component="img"
-                      height="240"
+                      height="205"
                       image={proj.image}
                       alt={proj.title}
                       sx={{
@@ -107,7 +109,7 @@ const Projects = () => {
                     />
                   </Box>
 
-                  <CardContent sx={{ flexGrow: 1, p: 3 }}>
+                  <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
                     <Typography variant="h5" gutterBottom fontWeight="bold" color="white">
                       {proj.title}
                     </Typography>
@@ -130,7 +132,7 @@ const Projects = () => {
                     </Typography>
                   </CardContent>
 
-                  <CardActions sx={{ p: 3, pt: 0 }}>
+                  <CardActions sx={{ p: 2.5, pt: 0 }}>
                     <Button
                       variant="contained"
                       startIcon={<GitHubIcon />}

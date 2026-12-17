@@ -12,37 +12,32 @@ import {
   ListItemText,
   Box,
   useMediaQuery,
-  Slide,
-  useScrollTrigger,
   Container
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useTheme, alpha } from '@mui/material/styles';
+import { motion, useScroll, useSpring } from 'framer-motion';
 
-function HideOnScroll(props) {
-  const { children } = props;
-  const trigger = useScrollTrigger({ threshold: 0 });
-  return (
-    <Slide appear={false} direction="down" in={!trigger}>
-      {children}
-    </Slide>
-  );
-}
+const menuItems = [
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Publications', id: 'publications' },
+  { label: 'Contact', id: 'contact' },
+];
 
 function Header() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState('home');
-
-  const menuItems = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Publications', id: 'publications' },
-    { label: 'Contact', id: 'contact' },
-  ];
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   React.useEffect(() => {
     const observerOptions = {
@@ -221,6 +216,20 @@ function Header() {
             )}
           </Toolbar>
         </Container>
+        <Box
+          component={motion.div}
+          aria-hidden="true"
+          style={{ scaleX: progressScale, transformOrigin: '0% 50%' }}
+          sx={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 3,
+            background: 'linear-gradient(90deg, #00e5ff 0%, #7c4dff 70%, #ff4fd8 100%)',
+            boxShadow: '0 0 12px rgba(0, 229, 255, 0.75)',
+          }}
+        />
       </AppBar>
   );
 }

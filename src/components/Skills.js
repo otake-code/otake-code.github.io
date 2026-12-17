@@ -327,7 +327,7 @@ const Skills = () => {
     <Box
       id="skills"
       sx={{
-        py: 8,
+        py: { xs: 6, md: 7 },
         position: 'relative',
         background: 'linear-gradient(180deg, rgba(10,25,41,0) 0%, rgba(10,25,41,0.5) 100%)',
       }}
@@ -347,7 +347,7 @@ const Skills = () => {
               background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              mb: 6
+              mb: 5
             }}
           >
             My Skills
@@ -355,7 +355,7 @@ const Skills = () => {
         </motion.div>
 
         {skillsData.map((section, idx) => (
-          <Box key={idx} sx={{ mb: 8 }}>
+          <Box key={idx} sx={{ mb: 5 }}>
             <motion.div
                initial={{ opacity: 0, x: -20 }}
                whileInView={{ opacity: 1, x: 0 }}
@@ -365,7 +365,7 @@ const Skills = () => {
               <Typography
                 variant="h4"
                 sx={{
-                  mb: 3,
+                  mb: 2,
                   borderLeft: '4px solid #00e5ff',
                   pl: 2,
                   color: 'text.secondary',
@@ -376,7 +376,7 @@ const Skills = () => {
               </Typography>
             </motion.div>
 
-            <Grid container spacing={3}>
+            <Grid container spacing={2}>
               {section.items.map((skill, sidx) => (
                 <Grid item xs={6} sm={6} md={3} key={sidx}>
                   <motion.div
@@ -388,7 +388,7 @@ const Skills = () => {
                   >
                     <Paper
                       sx={{
-                        p: 3,
+                        p: 2.25,
                         height: '100%',
                         background: 'rgba(255, 255, 255, 0.03)',
                         backdropFilter: 'blur(10px)',
@@ -404,7 +404,7 @@ const Skills = () => {
                     >
                       <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
                          {/* Render the icon Box directly */}
-                         <Box sx={{ mb: 2 }}>
+                         <Box sx={{ mb: 1.25 }}>
                            {skill.icon}
                          </Box>
                         <Typography variant="h6" fontWeight="bold" gutterBottom>

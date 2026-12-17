@@ -10,7 +10,7 @@ const Contact = () => {
     <Box
       id="contact"
       sx={{
-        py: 8,
+        py: { xs: 6, md: 7 },
         position: 'relative'
       }}
     >
@@ -29,7 +29,7 @@ const Contact = () => {
               background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              mb: 6
+              mb: 5
             }}
           >
             Contact
@@ -45,7 +45,7 @@ const Contact = () => {
           <Paper
             elevation={0}
             sx={{
-              p: { xs: 3, md: 6 },
+              p: { xs: 3, md: 4.5 },
               background: 'rgba(19, 47, 76, 0.4)',
               backdropFilter: 'blur(20px)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -53,11 +53,11 @@ const Contact = () => {
               textAlign: 'center'
             }}
           >
-            <Typography variant="h5" color="text.secondary" paragraph sx={{ mb: 6 }}>
+            <Typography variant="h5" color="text.secondary" paragraph sx={{ mb: 4 }}>
               お気軽にご連絡ください。<br />
             </Typography>
 
-            <Grid container spacing={4} justifyContent="center">
+            <Grid container spacing={2.5} justifyContent="center">
               <Grid item>
                 <Button
                   variant="outlined"
@@ -67,9 +67,9 @@ const Contact = () => {
                   sx={{
                     borderColor: 'rgba(255, 255, 255, 0.2)',
                     color: 'white',
-                    px: 4,
-                    py: 1.5,
-                    fontSize: '1.1rem',
+                    px: 3.5,
+                    py: 1.25,
+                    fontSize: '1rem',
                     borderRadius: '50px',
                     '&:hover': {
                       borderColor: '#00e5ff',
@@ -92,9 +92,9 @@ const Contact = () => {
                   sx={{
                     borderColor: 'rgba(255, 255, 255, 0.2)',
                     color: 'white',
-                    px: 4,
-                    py: 1.5,
-                    fontSize: '1.1rem',
+                    px: 3.5,
+                    py: 1.25,
+                    fontSize: '1rem',
                     borderRadius: '50px',
                     '&:hover': {
                       borderColor: '#7c4dff',
