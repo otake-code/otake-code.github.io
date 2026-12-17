@@ -20,7 +20,7 @@ import CameraAltIcon from '@mui/icons-material/CameraAlt';
  *   images: string[]     // サムネイルに使う画像のURLリスト
  *   onClose: () => void  // ギャラリーモーダルを閉じるコールバック
  */
-function MyGallery({ images, onClose }) {
+function MyGallery({ images, onClose, initialImage = null }) {
   const theme = useTheme();
   // 幅が sm 以下なら cols=2, md 以下なら cols=3, それ以上なら cols=4
   const isXs = useMediaQuery(theme.breakpoints.down('sm'));    // sm 以下
@@ -33,14 +33,16 @@ function MyGallery({ images, onClose }) {
   else if (isMdUp) cols = 4;
 
   // 拡大表示用の state
-  const [selectedImage, setSelectedImage] = React.useState(null);
-  const handleClosePreview = () => setSelectedImage(null);
+  const [selectedImage, setSelectedImage] = React.useState(initialImage);
+  // カルーセルから1枚だけ開いたときは、閉じたら一覧を出さずにそのまま閉じる
+  const directOnly = initialImage != null;
+  const handleClosePreview = directOnly ? onClose : () => setSelectedImage(null);
 
   return (
     <>
       {/* メインのギャラリーダイアログ */}
       <Dialog
-        open={true}
+        open={!directOnly}
         onClose={onClose}
         fullWidth
         maxWidth="lg"

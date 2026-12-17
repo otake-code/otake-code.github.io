@@ -89,7 +89,7 @@ const About = () => {
                     aria-label="アバターを裏返して GitHub へのリンクを表示"
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setRotateY((prev) => prev - (360 + 180)); setIsFlipped((f) => !f); } }}
                     sx={{
-                      '&:hover .avatar-hint, &:focus-visible .avatar-hint': { background: 'rgba(0, 0, 0, 0.8)' },
+                      '&:hover .avatar-hint, &:focus-visible .avatar-hint': { background: 'rgba(0, 0, 0, 0.6)', color: '#fff' },
                       '&:focus-visible': { outline: '2px solid var(--accent)', outlineOffset: 8, borderRadius: '50%' },
                       position: 'relative',
                       width: '100%',
@@ -168,22 +168,23 @@ const About = () => {
                           transform: 'translateX(-50%)',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: 0.5,
-                          px: 1.5,
-                          py: 0.5,
+                          gap: 0.4,
+                          px: 1,
+                          py: 0.25,
                           borderRadius: 10,
-                          background: 'rgba(0, 0, 0, 0.6)',
-                          color: '#fff',
-                          fontSize: '0.8rem',
-                          fontWeight: 600,
+                          background: 'rgba(0, 0, 0, 0.25)',
+                          color: 'rgba(255, 255, 255, 0.6)',
+                          fontSize: '0.72rem',
+                          fontWeight: 500,
+                          letterSpacing: '0.08em',
                           pointerEvents: 'none',
                           zIndex: 2,
                           whiteSpace: 'nowrap',
                           transition: 'background 0.2s ease',
                         }}
                       >
-                        <ThreeSixtyIcon sx={{ fontSize: 16 }} />
-                        押して裏返す
+                        <ThreeSixtyIcon sx={{ fontSize: 13 }} />
+                        Spin
                       </Box>
                     </Box>
 

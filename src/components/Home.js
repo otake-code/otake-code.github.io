@@ -1,49 +1,47 @@
 // src/components/Home.js
 import React, { useState } from 'react';
-import { Box, Typography, Button, Container } from '@mui/material';
-import { motion } from 'framer-motion';
+import { Box, Typography, Button, Container, Grid } from '@mui/material';
+import { AnimatePresence, motion } from 'framer-motion';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import NorthEastIcon from '@mui/icons-material/NorthEast';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
-import SlideShow from './SlideShow';
+import PhotoCarousel from './PhotoCarousel';
 import MyGallery from './MyGallery';
 import EntryAnimation from './EntryAnimation';
 import { hero } from '../colors';
 
+const slideImages = [
+  `${process.env.PUBLIC_URL}/images/slide1.webp`,
+  `${process.env.PUBLIC_URL}/images/slide2.webp`,
+  `${process.env.PUBLIC_URL}/images/slide3.webp`,
+  `${process.env.PUBLIC_URL}/images/slide4.webp`,
+];
+// 縦長カードに収めるときに見せたい位置（2枚目は横長なので右寄りの清水寺を見せる）
+const slidePositions = ['45% 40%', '78% 50%', '50% 50%', '50% 45%'];
+
+// ヒーローの枠付きボタン（暗い背景の上なので白系で固定）
+const outlinedSx = {
+  color: 'white',
+  borderColor: 'rgba(255,255,255,0.45)',
+  '&:hover': { borderColor: 'white', background: 'rgba(255,255,255,0.08)' },
+};
+
+const scrollToSection = (sectionId) => {
+  const section = document.getElementById(sectionId);
+  if (!section) return;
+  const headerOffset = 80;
+  window.scrollTo({
+    top: section.getBoundingClientRect().top + window.pageYOffset - headerOffset,
+    behavior: 'smooth',
+  });
+};
+
 function Home() {
-  const slideImages = [
-    `${process.env.PUBLIC_URL}/images/slide1.webp`,
-    `${process.env.PUBLIC_URL}/images/slide2.webp`,
-    `${process.env.PUBLIC_URL}/images/slide3.webp`,
-    `${process.env.PUBLIC_URL}/images/slide4.webp`,
-  ];
-  // 縦長の写真は PC で上下が切れるので、見せたい位置を写真ごとに指定する
-  const slidePositions = ['30% 30%', '75% 55%', '50% 45%', '50% 40%'];
-
-  const [openGallery, setOpenGallery] = useState(false);
-  const handleOpenGallery = () => setOpenGallery(true);
-  const handleCloseGallery = () => setOpenGallery(false);
-
-  // ヒーローの枠付きボタン（写真の上なので白系で固定）
-  const outlinedSx = {
-    color: 'white',
-    borderColor: 'rgba(255,255,255,0.45)',
-    '&:hover': { borderColor: 'white', background: 'rgba(255,255,255,0.08)' },
-  };
-
-  const scrollToSection = (sectionId) => {
-    const section = document.getElementById(sectionId);
-    if (!section) return;
-
-    const headerOffset = 80;
-    const elementPosition = section.getBoundingClientRect().top;
-    window.scrollTo({
-      top: elementPosition + window.pageYOffset - headerOffset,
-      behavior: 'smooth'
-    });
-  };
+  const [index, setIndex] = useState(0);
+  // null: 閉じている / 'grid': 一覧 / 画像URL: その写真を拡大
+  const [gallery, setGallery] = useState(null);
 
   return (
     <Box
@@ -52,124 +50,149 @@ function Home() {
         position: 'relative',
         width: '100vw',
         minHeight: { xs: 'calc(100svh - 80px)', md: 'calc(100vh - 80px)' },
-        py: { xs: 5, md: 4 },
+        py: { xs: 5, md: 6 },
         overflow: 'hidden',
         display: 'flex',
         alignItems: 'center',
+        background: '#161f2b',
       }}
     >
-      {/* Background Slideshow with overlay */}
-      <Box sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}>
-        <SlideShow images={slideImages} positions={slidePositions} intervalTime={7000} />
+      {/* 背景：中央の写真をぼかして暗くしたもの（カルーセルと一緒に切り替わる） */}
+      <Box sx={{ position: 'absolute', inset: 0, zIndex: 0 }} aria-hidden="true">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={slideImages[index]}
+            src={slideImages[index]}
+            alt=""
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: 'blur(28px) brightness(0.5) saturate(1.1)',
+              transform: 'scale(1.15)',
+            }}
+          />
+        </AnimatePresence>
         <Box
           sx={{
             position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            // 文字がある左側は写真が変わっても読めるよう濃く一定に、下はドットのために少し暗く
-            background: [
-              'linear-gradient(to top, rgba(22, 31, 43, 0.55) 0%, rgba(22, 31, 43, 0) 30%)',
-              'linear-gradient(to right, rgba(22, 31, 43, 0.92) 0%, rgba(22, 31, 43, 0.78) 35%, rgba(22, 31, 43, 0.4) 70%, rgba(22, 31, 43, 0.25) 100%)',
-            ].join(', '),
+            inset: 0,
+            background: 'linear-gradient(to right, rgba(22, 31, 43, 0.85) 0%, rgba(22, 31, 43, 0.45) 55%, rgba(22, 31, 43, 0.2) 100%)',
           }}
         />
       </Box>
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
-        <motion.div
-          initial={{ opacity: 1, x: 0 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-        >
-          <EntryAnimation />
+        <Grid container spacing={{ xs: 5, md: 4 }} alignItems="center">
+          {/* 左：名前と紹介 */}
+          <Grid item xs={12} md={6}>
+            <EntryAnimation />
 
             <Typography
               variant="h1"
               sx={{
-                color: 'white',
-                fontSize: { xs: '2.25rem', md: '3.5rem' },
-                fontWeight: 900,
-                lineHeight: 1.1,
-                mb: 1,
+                color: hero.accent,
+                fontFamily: '"Noto Sans JP", sans-serif',
+                fontSize: { xs: '2.6rem', md: '3.6rem' },
+                fontWeight: 800,
+                letterSpacing: '0.06em',
+                lineHeight: 1.15,
               }}
             >
-              Hi, I'm <br />
-              <Box component="span" sx={{
-                color: hero.accent,
-              }}>
-                Okada Takeo
-              </Box>
+              岡田 壮央
+            </Typography>
+            <Typography
+              sx={{
+                color: hero.muted,
+                fontFamily: '"Outfit", sans-serif',
+                fontSize: { xs: '1rem', md: '1.15rem' },
+                letterSpacing: '0.18em',
+                mt: 1,
+              }}
+            >
+              OKADA Takeo
             </Typography>
 
             <Typography
               variant="h6"
-              sx={{
-                color: hero.accent,
-                maxWidth: '720px',
-                mt: 2,
-                mb: 1,
-                lineHeight: 1.6,
-                fontWeight: 700
-              }}
+              sx={{ color: 'white', mt: 3, mb: 0.5, lineHeight: 1.6, fontWeight: 700 }}
             >
               VLM × 外観検査を研究中
             </Typography>
-
             <Typography sx={{ color: hero.muted, mb: 3, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
               岐阜大学大学院 自然科学技術研究科｜修士課程
             </Typography>
 
-          <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
-            <Button
-              variant="contained"
-              size="large"
-              onClick={() => scrollToSection('projects')}
-              endIcon={<ArrowDownwardIcon />}
-              sx={{ background: hero.accent, color: '#24211d', '&:hover': { background: '#f4ecdf' } }}
-            >
-              Projects
-            </Button>
-            <Button
-              variant="outlined"
-              size="large"
-              onClick={() => scrollToSection('publications')}
-              startIcon={<ArticleOutlinedIcon />}
-              endIcon={<ArrowDownwardIcon />}
-              sx={outlinedSx}
-            >
-              Publications
-            </Button>
-            <Button
-              variant="outlined"
-              size="large"
-              href="https://github.com/otake-code"
-              target="_blank"
-              rel="noopener noreferrer"
-              startIcon={<GitHubIcon />}
-              endIcon={<NorthEastIcon />}
-              sx={outlinedSx}
-            >
-              GitHub
-            </Button>
-            <Button
-              variant="outlined"
-              size="large"
-              onClick={handleOpenGallery}
-              aria-haspopup="dialog"
-              startIcon={<PhotoLibraryOutlinedIcon />}
-              sx={outlinedSx}
-            >
-              Gallery
-            </Button>
-          </Box>
-        </motion.div>
+            <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
+              <Button
+                variant="contained"
+                size="large"
+                onClick={() => scrollToSection('projects')}
+                endIcon={<ArrowDownwardIcon />}
+                sx={{ background: hero.accent, color: '#24211d', '&:hover': { background: '#f4ecdf' } }}
+              >
+                Projects
+              </Button>
+              <Button
+                variant="outlined"
+                size="large"
+                onClick={() => scrollToSection('publications')}
+                startIcon={<ArticleOutlinedIcon />}
+                endIcon={<ArrowDownwardIcon />}
+                sx={outlinedSx}
+              >
+                Publications
+              </Button>
+              <Button
+                variant="outlined"
+                size="large"
+                href="https://github.com/otake-code"
+                target="_blank"
+                rel="noopener noreferrer"
+                startIcon={<GitHubIcon />}
+                endIcon={<NorthEastIcon />}
+                sx={outlinedSx}
+              >
+                GitHub
+              </Button>
+              <Button
+                variant="outlined"
+                size="large"
+                onClick={() => setGallery('grid')}
+                aria-haspopup="dialog"
+                startIcon={<PhotoLibraryOutlinedIcon />}
+                sx={outlinedSx}
+              >
+                Gallery
+              </Button>
+            </Box>
+          </Grid>
+
+          {/* 右：写真のカルーセル */}
+          <Grid item xs={12} md={6}>
+            <PhotoCarousel
+              images={slideImages}
+              positions={slidePositions}
+              index={index}
+              onIndexChange={setIndex}
+              onOpen={(i) => setGallery(slideImages[i])}
+            />
+          </Grid>
+        </Grid>
       </Container>
 
-
-      {openGallery && (
-        <MyGallery images={slideImages} onClose={handleCloseGallery} />
+      {gallery && (
+        <MyGallery
+          images={slideImages}
+          initialImage={gallery === 'grid' ? null : gallery}
+          onClose={() => setGallery(null)}
+        />
       )}
     </Box>
   );
