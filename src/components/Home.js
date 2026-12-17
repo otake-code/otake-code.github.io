@@ -9,6 +9,7 @@ import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import SlideShow from './SlideShow';
 import MyGallery from './MyGallery';
 import EntryAnimation from './EntryAnimation';
+import { hero } from '../colors';
 
 function Home() {
   const slideImages = [
@@ -61,8 +62,8 @@ function Home() {
             height: '100%',
             // 文字がある左側は写真が変わっても読めるよう濃く一定に、下はドットのために少し暗く
             background: [
-              'linear-gradient(to top, rgba(10, 25, 41, 0.55) 0%, rgba(10, 25, 41, 0) 30%)',
-              'linear-gradient(to right, rgba(10, 25, 41, 0.92) 0%, rgba(10, 25, 41, 0.78) 35%, rgba(10, 25, 41, 0.4) 70%, rgba(10, 25, 41, 0.25) 100%)',
+              'linear-gradient(to top, rgba(22, 31, 43, 0.55) 0%, rgba(22, 31, 43, 0) 30%)',
+              'linear-gradient(to right, rgba(22, 31, 43, 0.92) 0%, rgba(22, 31, 43, 0.78) 35%, rgba(22, 31, 43, 0.4) 70%, rgba(22, 31, 43, 0.25) 100%)',
             ].join(', '),
           }}
         />
@@ -88,9 +89,7 @@ function Home() {
             >
               Hi, I'm <br />
               <Box component="span" sx={{
-                background: 'linear-gradient(45deg, #00e5ff 30%, #7c4dff 90%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
+                color: hero.accent,
               }}>
                 Okada Takeo
               </Box>
@@ -99,7 +98,7 @@ function Home() {
             <Typography
               variant="h6"
               sx={{
-                color: 'primary.main',
+                color: hero.accent,
                 maxWidth: '720px',
                 mt: 2,
                 mb: 1,
@@ -110,7 +109,7 @@ function Home() {
               VLM × 外観検査を研究中
             </Typography>
 
-            <Typography sx={{ color: 'text.secondary', mb: 3, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
+            <Typography sx={{ color: hero.muted, mb: 3, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
               岐阜大学大学院 自然科学技術研究科｜修士課程
             </Typography>
 
@@ -147,7 +146,7 @@ function Home() {
               size="large"
               onClick={handleOpenGallery}
               startIcon={<PhotoLibraryOutlinedIcon />}
-              sx={{ color: 'text.secondary' }}
+              sx={{ color: hero.muted }}
             >
               Gallery
             </Button>

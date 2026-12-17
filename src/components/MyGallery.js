@@ -70,13 +70,13 @@ function MyGallery({ images, onClose }) {
         >
           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <CameraAltIcon sx={{ color: '#00e5ff' }} />
+              <CameraAltIcon sx={{ color: '#8cc8ec' }} />
               <Typography variant="h5" sx={{ fontWeight: 800, letterSpacing: 1 }}>
                 GALLERY
               </Typography>
             </Box>
             <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)', mt: 0.5, letterSpacing: 0.5 }}>
-              Photography by <Box component="span" sx={{ color: '#00e5ff' }}>Okada Takeo</Box> — All Rights Reserved.
+              Photography by <Box component="span" sx={{ color: '#8cc8ec' }}>Okada Takeo</Box> — All Rights Reserved.
             </Typography>
           </Box>
 
@@ -166,7 +166,7 @@ function MyGallery({ images, onClose }) {
                       left: 0,
                       width: '100%',
                       height: '100%',
-                      bgcolor: 'rgba(0, 229, 255, 0.1)',
+                      bgcolor: 'rgba(140, 200, 236, 0.12)',
                       opacity: 0,
                       transition: 'opacity 0.3s ease',
                       pointerEvents: 'none',

@@ -26,9 +26,7 @@ const Contact = () => {
             align="center"
             gutterBottom
             sx={{
-              background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
+              color: 'var(--text)',
               mb: 5
             }}
           >
@@ -46,9 +44,9 @@ const Contact = () => {
             elevation={0}
             sx={{
               p: { xs: 3, md: 4.5 },
-              background: 'rgba(19, 47, 76, 0.4)',
+              background: 'var(--surface)',
               backdropFilter: 'blur(20px)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              border: '1px solid var(--border)',
               borderRadius: 4,
               textAlign: 'center'
             }}
@@ -65,16 +63,16 @@ const Contact = () => {
                   startIcon={<EmailIcon />}
                   href="mailto:okada@cv.info.gifu-u.ac.jp"
                   sx={{
-                    borderColor: 'rgba(255, 255, 255, 0.2)',
-                    color: 'white',
+                    borderColor: 'var(--border-strong)',
+                    color: 'var(--text)',
                     px: 3.5,
                     py: 1.25,
                     fontSize: '1rem',
                     borderRadius: '50px',
                     '&:hover': {
-                      borderColor: '#00e5ff',
-                      color: '#00e5ff',
-                      background: 'rgba(0, 229, 255, 0.1)'
+                      borderColor: 'var(--accent)',
+                      color: 'var(--accent)',
+                      background: 'var(--accent-soft)'
                     }
                   }}
                 >
@@ -90,16 +88,16 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   sx={{
-                    borderColor: 'rgba(255, 255, 255, 0.2)',
-                    color: 'white',
+                    borderColor: 'var(--border-strong)',
+                    color: 'var(--text)',
                     px: 3.5,
                     py: 1.25,
                     fontSize: '1rem',
                     borderRadius: '50px',
                     '&:hover': {
-                      borderColor: '#7c4dff',
-                      color: '#7c4dff',
-                      background: 'rgba(124, 77, 255, 0.1)'
+                      borderColor: 'var(--accent)',
+                      color: 'var(--accent)',
+                      background: 'var(--accent-soft)'
                     }
                   }}
                 >

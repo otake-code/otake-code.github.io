@@ -2,6 +2,7 @@
 import React from 'react';
 import { Box, Typography, Grid, Container, Paper, Tooltip } from '@mui/material';
 import { motion } from 'framer-motion';
+import { useColorMode } from '../colorMode';
 
 const icon = (file) => `${process.env.PUBLIC_URL}/icons/${file}`;
 
@@ -23,9 +24,9 @@ const otherSkills = [
       { name: 'Jupyter Notebook', icon: icon('jupyter.svg'), description: '対話型環境で画像やグラフの可視化に使用' },
       { name: 'pandas', icon: icon('pandas.svg'), description: 'CSVデータを解析・整理するために使用' },
       { name: 'Matplotlib', icon: icon('matplotlib.svg'), description: '実験結果のグラフ作成時に使用' },
-      { name: 'Bash', icon: icon('bash.png'), description: 'タスク自動化や環境構築スクリプト作成に使用' },
+      { name: 'Bash', icon: icon('bash.png'), invertInDark: true, description: 'タスク自動化や環境構築スクリプト作成に使用' },
       { name: 'Git', icon: icon('git.svg'), description: 'チーム開発時のバージョン管理に使用' },
-      { name: 'GitHub', icon: icon('github.svg'), description: 'バージョン管理・バックアップ・デプロイ先として使用' },
+      { name: 'GitHub', icon: icon('github.svg'), invertInDark: true, description: 'バージョン管理・バックアップ・デプロイ先として使用' },
     ],
   },
   {
@@ -36,7 +37,7 @@ const otherSkills = [
       { name: 'HTML', icon: icon('html.svg'), description: '各アプリ・サイトのUI部分の実装に使用' },
       { name: 'CSS', icon: icon('css.svg'), description: '各アプリ・サイトのUI部分の実装に使用' },
       { name: 'GCP', icon: icon('gcp.svg'), description: 'カフェ提案アプリのサーバーとして利用' },
-      { name: 'AWS', icon: icon('aws.svg'), description: 'EC2 を開発・実験環境として使用' },
+      { name: 'AWS', icon: icon('aws.svg'), lightIcon: icon('aws-light.svg'), description: 'EC2 を開発・実験環境として使用' },
       { name: 'Java', icon: icon('java.svg'), description: 'ゲーム開発、Androidアプリ開発に使用' },
       { name: 'Android', icon: icon('android.svg'), description: 'IDE に Android Studio、言語に Java を使用してAndroidアプリを開発' },
     ],
@@ -52,9 +53,21 @@ const otherSkills = [
   },
 ];
 
-const SkillIcon = ({ src, size }) => (
-  <Box component="img" src={src} alt="" aria-hidden="true" loading="lazy" sx={{ width: size, height: size, objectFit: 'contain', flexShrink: 0 }} />
-);
+// 黒いアイコンはダークで反転し、AWS はライト用に文字の濃い版を使う
+const SkillIcon = ({ skill, size }) => {
+  const { mode } = useColorMode();
+  const src = mode === 'light' && skill.lightIcon ? skill.lightIcon : skill.icon;
+  return (
+    <Box
+      component="img"
+      src={src}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      sx={{ width: size, height: size, objectFit: 'contain', flexShrink: 0, filter: mode === 'dark' && skill.invertInDark ? 'invert(1)' : 'none' }}
+    />
+  );
+};
 
 const Skills = () => {
   return (
@@ -77,9 +90,7 @@ const Skills = () => {
             align="center"
             gutterBottom
             sx={{
-              background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
+              color: 'var(--text)',
               mb: 5,
             }}
           >
@@ -88,7 +99,7 @@ const Skills = () => {
         </motion.div>
 
         {/* 研究で日常的に使用 */}
-        <Typography variant="h6" component="h3" sx={{ mb: 2, borderLeft: '4px solid #00e5ff', pl: 2, fontWeight: 700 }}>
+        <Typography variant="h6" component="h3" sx={{ mb: 2, borderLeft: '4px solid var(--accent)', pl: 2, fontWeight: 700 }}>
           研究で日常的に使用
         </Typography>
         <Grid container spacing={2} sx={{ mb: 5 }}>
@@ -109,12 +120,12 @@ const Skills = () => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 2,
-                    background: 'rgba(0, 229, 255, 0.05)',
-                    border: '1px solid rgba(0, 229, 255, 0.2)',
+                    background: 'var(--accent-soft)',
+                    border: '1px solid var(--accent-border)',
                     borderRadius: 3,
                   }}
                 >
-                  <SkillIcon src={skill.icon} size={36} />
+                  <SkillIcon skill={skill} size={36} />
                   <Box>
                     <Typography sx={{ fontWeight: 700, lineHeight: 1.3 }}>{skill.name}</Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
@@ -131,7 +142,7 @@ const Skills = () => {
         <Grid container spacing={3}>
           {otherSkills.map((group) => (
             <Grid item xs={12} md={4} key={group.category}>
-              <Typography variant="h6" component="h3" sx={{ mb: 1.5, borderLeft: '4px solid rgba(255,255,255,0.3)', pl: 2, fontWeight: 600, color: 'text.secondary' }}>
+              <Typography variant="h6" component="h3" sx={{ mb: 1.5, borderLeft: '4px solid var(--border-strong)', pl: 2, fontWeight: 600, color: 'text.secondary' }}>
                 {group.category}
               </Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
@@ -146,20 +157,20 @@ const Skills = () => {
                         px: 1.5,
                         py: 0.75,
                         borderRadius: 10,
-                        background: 'rgba(255, 255, 255, 0.04)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        background: 'var(--surface)',
+                        border: '1px solid var(--border)',
                         fontSize: '0.9rem',
                         fontWeight: 600,
                         cursor: 'default',
                         transition: 'border-color 0.2s ease, background 0.2s ease',
                         '&:hover, &:focus-visible': {
-                          borderColor: 'rgba(0, 229, 255, 0.4)',
-                          background: 'rgba(0, 229, 255, 0.06)',
+                          borderColor: 'var(--accent-border)',
+                          background: 'var(--accent-soft)',
                           outline: 'none',
                         },
                       }}
                     >
-                      <SkillIcon src={skill.icon} size={20} />
+                      <SkillIcon skill={skill} size={20} />
                       {skill.name}
                     </Box>
                   </Tooltip>

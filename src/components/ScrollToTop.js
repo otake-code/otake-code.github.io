@@ -28,10 +28,15 @@ function ScrollToTop(props) {
             size="medium"
             aria-label="scroll back to top"
             sx={{
-                background: 'linear-gradient(45deg, #00e5ff 30%, #7c4dff 90%)',
-                color: 'white',
+                background: 'var(--surface-strong)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid var(--border-strong)',
+                color: 'var(--text)',
+                boxShadow: 'none',
                 '&:hover': {
-                     background: 'linear-gradient(45deg, #00b8cc 30%, #6a42db 90%)',
+                     background: 'var(--surface-strong)',
+                     borderColor: 'var(--accent)',
+                     color: 'var(--accent)',
                 }
             }}
         >

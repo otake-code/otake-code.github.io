@@ -15,6 +15,10 @@ import {
   Container
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import Tooltip from '@mui/material/Tooltip';
+import { useColorMode } from '../colorMode';
 import { useTheme, alpha } from '@mui/material/styles';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
@@ -26,6 +30,18 @@ const menuItems = [
   { label: 'Publications', id: 'publications' },
   { label: 'Contact', id: 'contact' },
 ];
+
+function ModeToggle() {
+  const { mode, toggle } = useColorMode();
+  const label = mode === 'dark' ? 'ライトモードにする' : 'ダークモードにする';
+  return (
+    <Tooltip title={label}>
+      <IconButton onClick={toggle} aria-label={label} sx={{ color: 'var(--text-muted)', '&:hover': { color: 'var(--text)' } }}>
+        {mode === 'dark' ? <LightModeOutlinedIcon fontSize="small" /> : <DarkModeOutlinedIcon fontSize="small" />}
+      </IconButton>
+    </Tooltip>
+  );
+}
 
 function Header() {
   const theme = useTheme();
@@ -91,8 +107,8 @@ function Header() {
             color: activeSection === item.id ? theme.palette.primary.main : theme.palette.text.secondary,
             fontWeight: activeSection === item.id ? 700 : 500,
             '&:hover': {
-              color: 'white',
-              backgroundColor: 'rgba(255,255,255,0.05)',
+              color: 'var(--text)',
+              backgroundColor: 'var(--surface)',
             },
             '&::after': {
               content: '""',
@@ -119,8 +135,8 @@ function Header() {
       sx={{
         width: 280,
         height: '100%',
-        backgroundColor: theme.palette.background.default, /* Ensure no transparency issues */
-        color: 'white'
+        backgroundColor: 'var(--bg)',
+        color: 'var(--text)'
       }}
       role="presentation"
     >
@@ -163,10 +179,11 @@ function Header() {
       <AppBar
         position="fixed"
         sx={{
-          background: 'rgba(10, 25, 41, 0.7)',
+          background: 'var(--header-bg)',
+          color: 'var(--text)',
           backdropFilter: 'blur(20px)',
-          boxShadow: '0 4px 30px rgba(0, 0, 0, 0.1)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+          boxShadow: 'none',
+          borderBottom: '1px solid var(--border)',
         }}
       >
         <Container maxWidth="lg">
@@ -176,9 +193,7 @@ function Header() {
               sx={{
                 flexGrow: 1,
                 fontWeight: 800,
-                background: 'linear-gradient(45deg, #00e5ff 30%, #7c4dff 90%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
+                color: 'var(--text)',
                 cursor: 'pointer',
                 letterSpacing: '-0.5px'
               }}
@@ -189,8 +204,9 @@ function Header() {
 
             {isMobile ? (
               <>
+                <ModeToggle />
                 <IconButton
-                  edge="start"
+                  edge="end"
                   color="inherit"
                   aria-label="menu"
                   onClick={() => setDrawerOpen(true)}
@@ -204,7 +220,7 @@ function Header() {
                   PaperProps={{
                     sx: {
                        backdropFilter: 'blur(10px)',
-                       background: 'rgba(10, 25, 41, 0.95)',
+                       background: 'var(--bg)',
                     }
                   }}
                 >
@@ -212,7 +228,12 @@ function Header() {
                 </Drawer>
               </>
             ) : (
-              renderMenuButtons()
+              <>
+                {renderMenuButtons()}
+                <Box sx={{ ml: 1 }}>
+                  <ModeToggle />
+                </Box>
+              </>
             )}
           </Toolbar>
         </Container>
@@ -225,9 +246,8 @@ function Header() {
             left: 0,
             right: 0,
             bottom: 0,
-            height: 3,
-            background: 'linear-gradient(90deg, #00e5ff 0%, #7c4dff 70%, #ff4fd8 100%)',
-            boxShadow: '0 0 12px rgba(0, 229, 255, 0.75)',
+            height: 2,
+            background: 'var(--accent)',
           }}
         />
       </AppBar>

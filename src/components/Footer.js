@@ -7,8 +7,8 @@ const Footer = () => {
       component="footer"
       sx={{
         py: 4,
-        background: 'rgba(10, 25, 41, 0.9)',
-        borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+        background: 'var(--header-bg)',
+        borderTop: '1px solid var(--border)',
       }}
     >
       <Container maxWidth="lg">

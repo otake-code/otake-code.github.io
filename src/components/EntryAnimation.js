@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
+import { hero } from '../colors';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 const text = 'Welcome to my portfolio';
@@ -44,8 +45,7 @@ const EntryAnimation = () => {
         component="p"
         aria-label="Welcome to my portfolio"
         sx={{
-          color: '#00e5ff',
-          textShadow: '0 0 20px rgba(0, 229, 255, 0.5)',
+          color: hero.accent,
           fontWeight: 800,
           fontFamily: "'Outfit', sans-serif",
           letterSpacing: '0.05em',
@@ -75,7 +75,7 @@ const EntryAnimation = () => {
               <motion.span
                 animate={{ opacity: [0, 1, 0] }}
                 transition={{ repeat: Infinity, duration: 0.8 }}
-                style={{ display: 'inline-block', width: 3, height: '1em', backgroundColor: '#00e5ff', marginLeft: 5, verticalAlign: 'middle' }}
+                style={{ display: 'inline-block', width: 3, height: '1em', backgroundColor: hero.accent, marginLeft: 5, verticalAlign: 'middle' }}
               />
             </motion.span>
           )}

@@ -1,26 +1,26 @@
-import { createTheme, alpha } from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
+import { palettes } from './colors';
 
-const theme = createTheme({
+const getTheme = (mode) => {
+  const c = palettes[mode];
+  return createTheme({
   palette: {
-    mode: 'dark',
+    mode,
     primary: {
-      main: '#00e5ff', // Cyan accent
-      light: '#5fffff',
-      dark: '#00b2cc',
-    },
-    secondary: {
-      main: '#7c4dff', // Deep Purple accent
-      light: '#b47cff',
-      dark: '#3f1dcb',
+      main: c.accent,
+      dark: c['accent-hover'],
+      contrastText: c['on-accent'],
     },
     background: {
-      default: '#0a1929', // Deep dark blue
-      paper: alpha('#132f4c', 0.8), // Glassmorphism base
+      default: c.bg,
+      paper: c['surface-strong'],
     },
     text: {
-      primary: '#ffffff',
-      secondary: '#b0b8c4',
+      primary: c.text,
+      secondary: c['text-muted'],
+      disabled: c['text-subtle'],
     },
+    divider: c.border,
   },
   typography: {
     fontFamily: '"Inter", "Noto Sans JP", sans-serif',
@@ -78,13 +78,15 @@ const theme = createTheme({
           boxShadow: 'none',
           transition: 'all 0.3s ease',
           '&:hover': {
-            transform: 'translateY(-2px)',
-            boxShadow: '0 4px 12px rgba(0, 229, 255, 0.4)',
+            boxShadow: 'none',
           },
         },
         contained: {
-          background: 'linear-gradient(45deg, #00e5ff 30%, #7c4dff 90%)',
-          color: '#ffffff',
+          background: 'var(--accent)',
+          color: 'var(--on-accent)',
+          '&:hover': {
+            background: 'var(--accent-hover)',
+          },
         },
         outlined: {
           borderWidth: 2,
@@ -106,14 +108,15 @@ const theme = createTheme({
     MuiAppBar: {
       styleOverrides: {
         root: {
-          background: 'rgba(10, 25, 41, 0.7)',
+          background: 'var(--header-bg)',
           backdropFilter: 'blur(12px)',
           boxShadow: 'none',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+          borderBottom: '1px solid var(--border)',
         },
       },
     },
   },
 });
+};
 
-export default theme;
+export default getTheme;

@@ -16,7 +16,7 @@ const About = () => {
     const width = rect.width;
 
     // "Super Spin" logic
-    const spinAmount = 1800 + 180;
+    const spinAmount = 360 + 180;
     let newRotateY = rotateY;
 
     if (x > width / 2) {
@@ -31,7 +31,7 @@ const About = () => {
 
   const handleReturn = (e) => {
     e.stopPropagation();
-    const spinAmount = 1800 + 180;
+    const spinAmount = 360 + 180;
     setRotateY(prev => prev + spinAmount);
     setIsFlipped(false);
   };
@@ -58,9 +58,7 @@ const About = () => {
             align="center"
             gutterBottom
             sx={{
-              background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
+              color: 'var(--text)',
               mb: { xs: 5, md: 6 }
             }}
           >
@@ -80,14 +78,7 @@ const About = () => {
               transition={{ duration: 0.8 }}
             >
               {/* Floating Animation Wrapper */}
-              <motion.div
-                animate={{ y: [0, -15, 0] }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              >
+              <motion.div>
                 {/* 3D Card Container */}
                   <Box
                     onClick={handleCardClick}
@@ -110,8 +101,8 @@ const About = () => {
                     }}
                     animate={{ rotateY: rotateY }}
                     transition={{
-                      duration: 1.5,
-                      ease: "circOut"
+                      duration: 0.9,
+                      ease: "easeOut"
                     }}
                   >
                     {/* Front Face */}
@@ -128,7 +119,7 @@ const About = () => {
                           left: -20,
                           width: 'calc(100% + 40px)',
                           height: 'calc(100% + 40px)',
-                          border: '2px solid rgba(0, 229, 255, 0.3)',
+                          border: '2px solid var(--accent-border)',
                           borderRadius: '50%',
                           zIndex: 0,
                         },
@@ -139,7 +130,7 @@ const About = () => {
                           right: -20,
                           width: 'calc(100% + 40px)',
                           height: 'calc(100% + 40px)',
-                          border: '2px solid rgba(124, 77, 255, 0.3)',
+                          border: '2px solid var(--border)',
                           borderRadius: '50%',
                           zIndex: 0,
                         }
@@ -154,8 +145,8 @@ const About = () => {
                           height: '100%',
                           objectFit: 'cover',
                           borderRadius: '50%',
-                          border: '4px solid rgba(255, 255, 255, 0.1)',
-                          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
+                          border: '4px solid var(--border)',
+                          boxShadow: '0 8px 32px var(--shadow)',
                           filter: 'grayscale(20%)',
                           transition: 'filter 0.3s ease',
                         }}
@@ -167,7 +158,7 @@ const About = () => {
                           bottom: 10,
                           left: '50%',
                           transform: 'translateX(-50%)',
-                          color: 'rgba(255,255,255,0.7)',
+                          color: 'rgba(255,255,255,0.85)',
                           textShadow: '0 2px 4px rgba(0,0,0,0.8)',
                           pointerEvents: 'none',
                           zIndex: 2,
@@ -188,13 +179,12 @@ const About = () => {
                         backfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg)',
                         borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #1a237e 0%, #311b92 100%)',
+                        background: 'var(--surface-strong)',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        border: '4px solid rgba(0, 229, 255, 0.5)',
-                        boxShadow: '0 0 30px rgba(0, 229, 255, 0.3)',
+                        border: '4px solid var(--accent-border)',
                       }}
                     >
                       <Button
@@ -203,7 +193,7 @@ const About = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         sx={{
-                          color: 'white',
+                          color: 'var(--text)',
                           textTransform: 'none',
                           flexDirection: 'column',
                           gap: 1,
@@ -211,7 +201,7 @@ const About = () => {
                             background: 'transparent',
                             '& .MuiSvgIcon-root': {
                               transform: 'scale(1.2)',
-                              color: '#00e5ff'
+                              color: 'var(--accent)'
                             }
                           }
                         }}
@@ -226,7 +216,7 @@ const About = () => {
                       <Button
                         size="small"
                         onClick={handleReturn}
-                        sx={{ mt: 3, color: 'rgba(255,255,255,0.5)' }}
+                        sx={{ mt: 3, color: 'var(--text-subtle)' }}
                       >
                         Spin More
                       </Button>
@@ -249,9 +239,9 @@ const About = () => {
                 elevation={0}
                 sx={{
                   p: { xs: 2.5, md: 3 },
-                  background: 'rgba(19, 47, 76, 0.4)',
+                  background: 'var(--surface)',
                   backdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  border: '1px solid var(--border)',
                   borderRadius: 4,
                 }}
               >
@@ -277,9 +267,9 @@ const About = () => {
                         px: 2,
                         py: 0.8,
                         borderRadius: 10,
-                        background: 'rgba(0, 229, 255, 0.1)',
-                        border: '1px solid rgba(0, 229, 255, 0.3)',
-                        color: 'primary.light',
+                        background: 'var(--surface)',
+                        border: '1px solid var(--border-strong)',
+                        color: 'var(--text-muted)',
                         fontSize: '0.85rem',
                         fontWeight: 600
                       }}
@@ -294,7 +284,7 @@ const About = () => {
                   <Typography variant="h6" color="primary" gutterBottom sx={{ mb: 2, fontWeight: 'bold', fontSize: '1.1rem' }}>
                     Education & Experience
                   </Typography>
-                  <Box sx={{ position: 'relative', ml: 1, borderLeft: '2px solid rgba(0, 229, 255, 0.3)', pl: 4, py: 0.5 }}>
+                  <Box sx={{ position: 'relative', ml: 1, borderLeft: '2px solid var(--accent-border)', pl: 4, py: 0.5 }}>
                     {[
                       {
                         period: '2025.04 – 現在',
@@ -322,13 +312,13 @@ const About = () => {
                             width: 14,
                             height: 14,
                             borderRadius: '50%',
-                            background: '#0a1929',
-                            border: '3px solid #00e5ff',
-                            boxShadow: '0 0 10px rgba(0, 229, 255, 0.5)',
+                            background: 'var(--bg)',
+                            border: '3px solid var(--accent)',
+                            
                             zIndex: 1
                           }}
                         />
-                        <Typography variant="subtitle2" sx={{ color: '#00e5ff', fontWeight: 600, fontSize: '0.85rem' }}>
+                        <Typography variant="subtitle2" sx={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.85rem' }}>
                           {item.period}
                         </Typography>
                         <Typography variant="h6" sx={{ fontSize: '1rem', fontWeight: 700, mt: 0.2 }}>

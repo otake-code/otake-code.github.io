@@ -43,9 +43,7 @@ const Projects = () => {
             align="center"
             gutterBottom
             sx={{
-              background: 'linear-gradient(45deg, #fff 30%, #b0b8c4 90%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
+              color: 'var(--text)',
               mb: 5
             }}
           >
@@ -70,16 +68,16 @@ const Projects = () => {
                     height: '100%',
                     display: 'flex',
                     flexDirection: 'column',
-                    background: 'rgba(255, 255, 255, 0.03)',
+                    background: 'var(--surface)',
                     backdropFilter: 'blur(10px)',
-                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    border: '1px solid var(--border)',
                     borderRadius: 4,
                     overflow: 'hidden',
                     transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                     '&:hover': {
-                      transform: 'translateY(-10px)',
-                      boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
-                      border: '1px solid rgba(0, 229, 255, 0.3)',
+                      transform: 'translateY(-4px)',
+                      boxShadow: '0 12px 28px var(--shadow)',
+                      border: '1px solid var(--accent-border)',
                     }
                   }}
                 >
@@ -90,10 +88,7 @@ const Projects = () => {
                       image={proj.image}
                       alt={proj.title}
                       sx={{
-                        transition: 'transform 0.5s ease',
-                        '&:hover': {
-                          transform: 'scale(1.05)'
-                        }
+
                       }}
                     />
                     <Box
@@ -103,14 +98,14 @@ const Projects = () => {
                         left: 0,
                         width: '100%',
                         height: '100%',
-                        background: 'linear-gradient(to top, rgba(10,25,41,0.9) 0%, rgba(0,0,0,0) 100%)',
+                        background: 'linear-gradient(to top, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 45%)',
                         pointerEvents: 'none'
                       }}
                     />
                   </Box>
 
                   <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
-                    <Typography variant="h5" gutterBottom fontWeight="bold" color="white">
+                    <Typography variant="h5" gutterBottom fontWeight="bold" sx={{ color: 'var(--text)' }}>
                       {proj.title}
                     </Typography>
                     <Box sx={{ mb: 2, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -120,9 +115,9 @@ const Projects = () => {
                           label={tag}
                           size="small"
                           sx={{
-                            backgroundColor: 'rgba(0, 229, 255, 0.1)',
-                            color: '#00e5ff',
-                            border: '1px solid rgba(0, 229, 255, 0.2)'
+                            backgroundColor: 'var(--surface)',
+                            color: 'var(--text-muted)',
+                            border: '1px solid var(--border-strong)'
                           }}
                         />
                       ))}
