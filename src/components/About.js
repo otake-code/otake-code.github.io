@@ -147,7 +147,7 @@ const About = () => {
                     >
                       <Box
                         component="img"
-                        src={`${process.env.PUBLIC_URL}/images/me.png`}
+                        src={`${process.env.PUBLIC_URL}/images/me.webp`}
                         alt="My Avatar"
                         sx={{
                           width: '100%',

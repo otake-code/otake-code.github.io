@@ -9,14 +9,14 @@ const projects = [
     title: 'カフェ提案アプリ',
     description: '生成AIを用いて、個人の好みに合わせたカフェを提案。\nHack Aichi 2024 審査員賞を受賞。',
 
-    image: `${process.env.PUBLIC_URL}/images/project-cafe.png`,
+    image: `${process.env.PUBLIC_URL}/images/project-cafe.webp`,
     link: 'https://github.com/otake-code/HackAichi',
     tags: ['Python','React', 'OpenAI API', 'Google Maps API']
   },
   {
     title: '高齢者検知システム',
     description: '顔認識によって高齢者の外出を検知し、ドアの施錠と家族への通知を行うシステム。',
-    image: `${process.env.PUBLIC_URL}/images/project-elder.png`,
+    image: `${process.env.PUBLIC_URL}/images/project-elder.webp`,
     link: 'https://github.com/otake-code/facial-recognition-system',
     tags: ['Python', 'OpenCV', 'Raspberry Pi']
   },

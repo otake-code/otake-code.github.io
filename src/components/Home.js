@@ -12,10 +12,10 @@ import EntryAnimation from './EntryAnimation';
 
 function Home() {
   const slideImages = [
-    `${process.env.PUBLIC_URL}/images/slide1.jpg`,
-    `${process.env.PUBLIC_URL}/images/slide2.jpg`,
-    `${process.env.PUBLIC_URL}/images/slide3.jpg`,
-    `${process.env.PUBLIC_URL}/images/slide4.jpg`,
+    `${process.env.PUBLIC_URL}/images/slide1.webp`,
+    `${process.env.PUBLIC_URL}/images/slide2.webp`,
+    `${process.env.PUBLIC_URL}/images/slide3.webp`,
+    `${process.env.PUBLIC_URL}/images/slide4.webp`,
   ];
 
   const [openGallery, setOpenGallery] = useState(false);
