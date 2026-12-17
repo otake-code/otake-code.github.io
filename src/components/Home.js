@@ -17,6 +17,8 @@ function Home() {
     `${process.env.PUBLIC_URL}/images/slide3.webp`,
     `${process.env.PUBLIC_URL}/images/slide4.webp`,
   ];
+  // 縦長の写真は PC で上下が切れるので、見せたい位置を写真ごとに指定する
+  const slidePositions = ['30% 30%', '75% 55%', '50% 45%', '50% 40%'];
 
   const [openGallery, setOpenGallery] = useState(false);
   const handleOpenGallery = () => setOpenGallery(true);
@@ -49,7 +51,7 @@ function Home() {
     >
       {/* Background Slideshow with overlay */}
       <Box sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}>
-        <SlideShow images={slideImages} intervalTime={5000} />
+        <SlideShow images={slideImages} positions={slidePositions} intervalTime={7000} />
         <Box
           sx={{
             position: 'absolute',
@@ -57,7 +59,11 @@ function Home() {
             left: 0,
             width: '100%',
             height: '100%',
-            background: 'linear-gradient(to right, rgba(10, 25, 41, 0.9) 0%, rgba(10, 25, 41, 0.6) 50%, rgba(10, 25, 41, 0.3) 100%)',
+            // 文字がある左側は写真が変わっても読めるよう濃く一定に、下はドットのために少し暗く
+            background: [
+              'linear-gradient(to top, rgba(10, 25, 41, 0.55) 0%, rgba(10, 25, 41, 0) 30%)',
+              'linear-gradient(to right, rgba(10, 25, 41, 0.92) 0%, rgba(10, 25, 41, 0.78) 35%, rgba(10, 25, 41, 0.4) 70%, rgba(10, 25, 41, 0.25) 100%)',
+            ].join(', '),
           }}
         />
       </Box>
