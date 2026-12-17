@@ -129,11 +129,16 @@ const Projects = () => {
 
                   <CardActions sx={{ p: 2.5, pt: 0 }}>
                     <Button
-                      variant="contained"
+                      variant="outlined"
                       startIcon={<GitHubIcon />}
                       href={proj.link}
                       target="_blank"
-                      fullWidth
+                      rel="noopener noreferrer"
+                      sx={{
+                        color: 'var(--text)',
+                        borderColor: 'var(--border-strong)',
+                        '&:hover': { borderColor: 'var(--accent)', background: 'var(--accent-soft)' },
+                      }}
                     >
                       View Code
                     </Button>

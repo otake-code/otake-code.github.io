@@ -22,6 +22,8 @@ const getTheme = (mode) => {
     },
     divider: c.border,
   },
+  // 角の丸みを控えめに（sx の borderRadius: 4 が 16px → 10px になる）
+  shape: { borderRadius: 2.5 },
   typography: {
     fontFamily: '"Inter", "Noto Sans JP", sans-serif',
     h1: {
@@ -73,7 +75,7 @@ const getTheme = (mode) => {
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: 12,
+          borderRadius: 8,
           padding: '8px 20px',
           boxShadow: 'none',
           transition: 'all 0.3s ease',
@@ -100,7 +102,7 @@ const getTheme = (mode) => {
       styleOverrides: {
         root: {
           backdropFilter: 'blur(10px)',
-          borderRadius: 16,
+          borderRadius: 10,
           backgroundImage: 'none',
         },
       },

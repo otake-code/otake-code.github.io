@@ -19,23 +19,24 @@ export const palettes = {
     shadow: 'rgba(0, 0, 0, 0.35)',
     scrollbar: '#3d4b5d',
   },
+  // ライトは紙と墨。色のアクセントは使わず、強調は太さと下線で表す
   light: {
-    bg: '#f4f6f9',
-    'header-bg': 'rgba(255, 255, 255, 0.88)',
-    surface: '#ffffff',
-    'surface-strong': '#ffffff',
-    border: 'rgba(20, 35, 55, 0.1)',
-    'border-strong': 'rgba(20, 35, 55, 0.22)',
-    text: '#1d2733',
-    'text-muted': '#475566',
-    'text-subtle': '#627083',
-    accent: '#2a75ad',
-    'accent-hover': '#215f8e',
-    'accent-soft': 'rgba(42, 117, 173, 0.08)',
-    'accent-border': 'rgba(42, 117, 173, 0.35)',
-    'on-accent': '#ffffff',
-    shadow: 'rgba(20, 35, 55, 0.12)',
-    scrollbar: '#c3ccd6',
+    bg: '#f6f3ee',
+    'header-bg': 'rgba(246, 243, 238, 0.9)',
+    surface: '#fcfaf7',
+    'surface-strong': '#fcfaf7',
+    border: 'rgba(40, 33, 25, 0.12)',
+    'border-strong': 'rgba(40, 33, 25, 0.25)',
+    text: '#24211d',
+    'text-muted': '#55504a',
+    'text-subtle': '#77716a',
+    accent: '#24211d',
+    'accent-hover': '#3d3934',
+    'accent-soft': 'rgba(40, 33, 25, 0.05)',
+    'accent-border': 'rgba(40, 33, 25, 0.3)',
+    'on-accent': '#f6f3ee',
+    shadow: 'rgba(40, 33, 25, 0.08)',
+    scrollbar: '#cfc8bd',
   },
 };
 
@@ -43,7 +44,7 @@ export const palettes = {
 export const hero = {
   text: '#ffffff',
   muted: 'rgba(255, 255, 255, 0.78)',
-  accent: '#8cc8ec',
+  accent: '#eadfcd',
 };
 
 export const cssVariables = (mode) =>

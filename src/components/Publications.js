@@ -9,7 +9,7 @@ const publications = [
     title: '構造化判断根拠データを用いた視覚言語モデルによる木目官能検査の自動化',
     authors: (
       <>
-        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--accent)' }}>
+        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
           岡田壮央
         </Typography>
         ，高井鉄馬，加藤邦人，寺田和憲，篠井暖，塩澤安生
@@ -23,7 +23,7 @@ const publications = [
     authors: (
       <>
         土田裕登，表英輝，林良和，上野詩翔，加藤邦人，大澤紘作，鈴木拓実，野村秀一朗，佐々崚介，颯田幹都，桝岡篤人，
-        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--accent)' }}>
+        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
           岡田壮央
         </Typography>
         ，髙井鉄馬，早﨑雅人，満仲香苗，梁瀬和哉
@@ -36,7 +36,7 @@ const publications = [
     title: '特定ドメインにおける視覚言語モデルによる欠陥検出精度評価',
     authors: (
       <>
-        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--accent)' }}>
+        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
           岡田壮央
         </Typography>
         ，大澤紘作，尾下拓未，上野詩翔，林良和，中塚俊介，加藤 邦人，相澤宏旭
@@ -129,9 +129,9 @@ const Publications = () => {
                     position: 'absolute',
                     top: 0,
                     left: 0,
-                    width: '4px',
+                    width: '3px',
                     height: '100%',
-                    background: 'var(--accent)'
+                    background: 'var(--accent-border)'
                   }
                 }}
               >
