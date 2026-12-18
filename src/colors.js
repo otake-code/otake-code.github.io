@@ -40,7 +40,7 @@ export const palettes = {
     'hero-dot-active': 'rgba(255, 255, 255, 0.9)',
   },
   // ライトはガラス：冷たい白の背景に淡い色をにじませ、カードは半透明の白＋すりガラス。
-  // 青（#2f6c94）は要点（日付・リンク・線・ボタン）だけに使う
+  // 青（#0a72b8）は要点（日付・リンク・線・ボタン）だけに使う
   light: {
     bg: '#eef2f6',
     'page-bg': [
@@ -59,10 +59,10 @@ export const palettes = {
     text: '#1f2933',
     'text-muted': '#4b5866',
     'text-subtle': '#6b7785',
-    accent: '#2f6c94',
-    'accent-hover': '#245a7d',
+    accent: '#0a72b8',
+    'accent-hover': '#08609c',
     'accent-soft': 'rgba(31, 45, 61, 0.06)',
-    'accent-border': 'rgba(47, 108, 148, 0.35)',
+    'accent-border': 'rgba(10, 114, 184, 0.35)',
     'on-accent': '#ffffff',
     shadow: 'rgba(31, 45, 61, 0.1)',
     scrollbar: '#c5ced8',
@@ -70,19 +70,19 @@ export const palettes = {
     'hero-base': '#eef2f6',
     'hero-filter': 'blur(28px) brightness(1.1) saturate(0.9)',
     'hero-overlay': 'linear-gradient(to right, rgba(238, 242, 246, 0.94) 0%, rgba(238, 242, 246, 0.74) 55%, rgba(238, 242, 246, 0.45) 100%)',
-    'hero-label': '#2f6c94',
+    'hero-label': '#0a72b8',
     'hero-name': '#1f2933',
-    'hero-tagline': '#2f6c94',
+    'hero-tagline': '#0a72b8',
     'hero-muted': '#4b5866',
-    'hero-btn-bg': '#2f6c94',
+    'hero-btn-bg': '#0a72b8',
     'hero-btn-text': '#ffffff',
-    'hero-btn-hover': '#245a7d',
+    'hero-btn-hover': '#08609c',
     'hero-outline': '#1f2933',
     'hero-outline-bg': 'rgba(255, 255, 255, 0.45)',
     'hero-outline-border': 'rgba(255, 255, 255, 0.9)',
     'hero-outline-hover': 'rgba(255, 255, 255, 0.75)',
     'hero-dot': 'rgba(31, 45, 61, 0.25)',
-    'hero-dot-active': '#2f6c94',
+    'hero-dot-active': '#0a72b8',
   },
 };
 
