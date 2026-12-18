@@ -135,7 +135,7 @@ function Home() {
                 size="large"
                 onClick={() => scrollToSection('projects')}
                 endIcon={<ArrowDownwardIcon />}
-                sx={{ background: hero.accent, color: '#24211d', '&:hover': { background: '#f4ecdf' } }}
+                sx={{ background: 'rgba(255,255,255,0.92)', color: '#1c2633', '&:hover': { background: '#fff' } }}
               >
                 Projects
               </Button>

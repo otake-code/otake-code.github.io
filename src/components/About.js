@@ -278,8 +278,16 @@ const About = () => {
                 </Typography>
 
                 <Box sx={{ mt: 2, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                  {['Vision & Language', 'Deep Learning', 'Web Development'].map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
+                  {['Vision & Language', 'Deep Learning', 'Web Development'].map((tag, i) => (
+                    <motion.span
+                      key={tag}
+                      initial={{ opacity: 0, y: 8 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: 0.5 + i * 0.08 }}
+                    >
+                      <Tag>{tag}</Tag>
+                    </motion.span>
                   ))}
                 </Box>
 
@@ -288,7 +296,16 @@ const About = () => {
                   <Typography variant="h6" color="primary" gutterBottom sx={{ mb: 2, fontWeight: 'bold', fontSize: '1.1rem' }}>
                     Education & Experience
                   </Typography>
-                  <Box sx={{ position: 'relative', ml: 1, borderLeft: '2px solid var(--accent-border)', pl: 4, py: 0.5 }}>
+                  <Box sx={{ position: 'relative', ml: 1, pl: 4, py: 0.5 }}>
+                    {/* 経歴の縦線：見えたら上から下へ伸びる */}
+                    <motion.div
+                      aria-hidden="true"
+                      initial={{ scaleY: 0 }}
+                      whileInView={{ scaleY: 1 }}
+                      viewport={{ once: true, margin: '-60px' }}
+                      transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 2, background: 'var(--accent-border)', transformOrigin: 'top' }}
+                    />
                     {[
                       {
                         period: '2025.04 – 現在',
@@ -306,9 +323,22 @@ const About = () => {
                         org: '岐阜大学 – 工学部 電気電子・情報工学科 情報コース'
                       }
                     ].map((item, index) => (
-                      <Box key={index} sx={{ mb: 2.5, position: 'relative' }}>
-                        {/* Dot */}
+                      <Box
+                        key={index}
+                        component={motion.div}
+                        initial={{ opacity: 0, x: 16 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: '-60px' }}
+                        transition={{ duration: 0.5, delay: 0.45 + index * 0.3, ease: 'easeOut' }}
+                        sx={{ mb: 2.5, position: 'relative' }}
+                      >
+                        {/* Dot：線が届いたところでぽんと出る */}
                         <Box
+                          component={motion.div}
+                          initial={{ scale: 0 }}
+                          whileInView={{ scale: 1 }}
+                          viewport={{ once: true, margin: '-60px' }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 15, delay: 0.45 + index * 0.3 }}
                           sx={{
                             position: 'absolute',
                             left: -41,
