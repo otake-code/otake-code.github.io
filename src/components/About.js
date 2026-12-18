@@ -93,7 +93,7 @@ const About = () => {
                       '&:focus-visible': { outline: '2px solid var(--accent)', outlineOffset: 8, borderRadius: '50%' },
                       position: 'relative',
                       width: '100%',
-                      maxWidth: 320,
+                      maxWidth: { xs: 240, md: 270 },
                       margin: '0 auto',
                       perspective: '1500px',
                       cursor: 'pointer',
@@ -226,7 +226,7 @@ const About = () => {
                         onClick={(e) => e.stopPropagation()}
                       >
                         <GitHubIcon sx={{ fontSize: 80, transition: 'all 0.3s ease' }} />
-                        <Typography variant="h5" fontWeight="bold" sx={{ mt: 2 }}>
+                        <Typography variant="h5" fontWeight={600} sx={{ mt: 2 }}>
                           @otake-code
                         </Typography>
                       </Button>
@@ -264,7 +264,7 @@ const About = () => {
                   borderRadius: 4,
                 }}
               >
-                <Typography variant="h5" color="primary" gutterBottom fontWeight="bold" sx={{ mb: 1 }}>
+                <Typography variant="h5" color="primary" gutterBottom fontWeight={600} sx={{ mb: 1 }}>
                   Okada Takeo
                 </Typography>
                 <Typography variant="h6" color="text.secondary" gutterBottom sx={{ mb: 2, fontSize: '1.1rem' }}>
@@ -294,7 +294,7 @@ const About = () => {
 
                 {/* Timeline Section */}
                 <Box sx={{ mt: 3 }}>
-                  <Typography variant="h6" color="primary" gutterBottom sx={{ mb: 2, fontWeight: 'bold', fontSize: '1.1rem' }}>
+                  <Typography variant="h6" color="primary" gutterBottom sx={{ mb: 2, fontWeight: 600, fontSize: '1.1rem' }}>
                     Education & Experience
                   </Typography>
                   <Box sx={{ position: 'relative', ml: 1, pl: 4, py: 0.5 }}>
@@ -356,7 +356,7 @@ const About = () => {
                         <Typography variant="subtitle2" sx={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.85rem' }}>
                           {item.period}
                         </Typography>
-                        <Typography variant="h6" sx={{ fontSize: '1rem', fontWeight: 700, mt: 0.2 }}>
+                        <Typography variant="h6" sx={{ fontSize: '1rem', fontWeight: 600, mt: 0.2 }}>
                           {item.title}
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.2, fontSize: '0.9rem' }}>

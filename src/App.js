@@ -35,7 +35,14 @@ function App() {
         <GlobalStyles
           styles={{
             ':root': { ...cssVariables(mode), colorScheme: mode },
-            body: { transition: 'background-color 0.3s ease, color 0.3s ease' },
+            body: {
+              transition: 'background-color 0.3s ease, color 0.3s ease',
+              // スマホで単語の途中で改行しない（対応ブラウザでは文節単位で折り返す）
+              wordBreak: 'auto-phrase',
+              lineBreak: 'strict',
+            },
+            'h1, h2, h3, h4, h5, h6': { textWrap: 'balance' },
+            'p': { textWrap: 'pretty' },
             '::-webkit-scrollbar': { width: 8 },
             '::-webkit-scrollbar-track': { background: 'var(--bg)' },
             '::-webkit-scrollbar-thumb': { background: 'var(--scrollbar)', borderRadius: 4 },

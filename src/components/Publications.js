@@ -9,7 +9,7 @@ const publications = [
     title: '構造化判断根拠データを用いた視覚言語モデルによる木目官能検査の自動化',
     authors: (
       <>
-        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
+        <Typography component="span" sx={{ fontWeight: 600, color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
           岡田壮央
         </Typography>
         ，高井鉄馬，加藤邦人，寺田和憲，篠井暖，塩澤安生
@@ -23,7 +23,7 @@ const publications = [
     authors: (
       <>
         土田裕登，表英輝，林良和，上野詩翔，加藤邦人，大澤紘作，鈴木拓実，野村秀一朗，佐々崚介，颯田幹都，桝岡篤人，
-        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
+        <Typography component="span" sx={{ fontWeight: 600, color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
           岡田壮央
         </Typography>
         ，髙井鉄馬，早﨑雅人，満仲香苗，梁瀬和哉
@@ -36,7 +36,7 @@ const publications = [
     title: '特定ドメインにおける視覚言語モデルによる欠陥検出精度評価',
     authors: (
       <>
-        <Typography component="span" sx={{ fontWeight: 'bold', color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
+        <Typography component="span" sx={{ fontWeight: 600, color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-border)' }}>
           岡田壮央
         </Typography>
         ，大澤紘作，尾下拓未，上野詩翔，林良和，中塚俊介，加藤 邦人，相澤宏旭
@@ -82,7 +82,7 @@ const Publications = () => {
           視覚言語モデルと外観検査に関する研究業績
         </Typography>
 
-        <Typography variant="h5" component="h3" sx={{ mb: 3, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 1.5 }}>
+        <Typography variant="h5" component="h3" sx={{ mb: 3, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 1.5 }}>
           国内会議
           <Box component="span" sx={{ color: 'var(--text-subtle)', fontSize: '0.95rem', fontWeight: 500 }}>
             {publications.length}件
@@ -131,16 +131,16 @@ const Publications = () => {
                   }
                 }}
               >
-                <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 700, letterSpacing: '0.08em' }}>
+                <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 600, letterSpacing: '0.08em' }}>
                   {pub.year}
                 </Typography>
-                <Typography variant="h6" gutterBottom sx={{ color: 'var(--text)', fontWeight: 700 }}>
+                <Typography variant="h6" gutterBottom sx={{ color: 'var(--text)', fontWeight: 600 }}>
                   {pub.title}
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'var(--text-muted)', mb: 1 }}>
                   {pub.authors}
                 </Typography>
-                <Typography variant="caption" display="block" sx={{ color: 'var(--text-subtle)', mb: 2 }}>
+                <Typography variant="body2" display="block" sx={{ color: 'var(--text-subtle)', fontSize: '0.85rem', mb: 2 }}>
                   {pub.venue}
                 </Typography>
 

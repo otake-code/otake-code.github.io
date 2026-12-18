@@ -70,7 +70,7 @@ const Contact = () => {
                     px: 3.5,
                     py: 1.25,
                     fontSize: '1rem',
-                    borderRadius: '50px',
+                    borderRadius: '8px',
                     '&:hover': {
                       borderColor: 'var(--accent)',
                       color: 'var(--accent)',
@@ -96,7 +96,7 @@ const Contact = () => {
                     px: 3.5,
                     py: 1.25,
                     fontSize: '1rem',
-                    borderRadius: '50px',
+                    borderRadius: '8px',
                     '&:hover': {
                       borderColor: 'var(--accent)',
                       color: 'var(--accent)',

@@ -195,6 +195,7 @@ function Header() {
               variant="h5"
               sx={{
                 flexGrow: 1,
+                fontFamily: '"Outfit", sans-serif', // Outfit はロゴだけに使う
                 fontWeight: 800,
                 color: 'var(--text)',
                 cursor: 'pointer',

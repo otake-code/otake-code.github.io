@@ -9,7 +9,6 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import PhotoCarousel from './PhotoCarousel';
 import MyGallery from './MyGallery';
-import EntryAnimation from './EntryAnimation';
 
 const slideImages = [
   `${process.env.PUBLIC_URL}/images/slide1.webp`,
@@ -94,28 +93,16 @@ function Home() {
         <Grid container spacing={{ xs: 5, md: 4 }} alignItems="center">
           {/* 左：名前と紹介 */}
           <Grid item xs={12} md={5}>
-            <EntryAnimation />
-
+            {/* 名前はローマ字だけにする */}
             <Typography
               variant="h1"
               sx={{
-                color: 'var(--hero-name)',
-                fontFamily: '"Noto Sans JP", sans-serif',
-                fontSize: { xs: '2.6rem', md: '3.6rem' },
-                fontWeight: 800,
-                letterSpacing: '0.06em',
-                lineHeight: 1.15,
-              }}
-            >
-              岡田 壮央
-            </Typography>
-            <Typography
-              sx={{
                 color: 'var(--hero-muted)',
-                fontFamily: '"Outfit", sans-serif',
-                fontSize: { xs: '1rem', md: '1.15rem' },
-                letterSpacing: '0.18em',
-                mt: 1,
+                fontFamily: '"Inter", sans-serif',
+                fontSize: { xs: '2rem', md: '2.6rem' },
+                fontWeight: 600,
+                letterSpacing: '0.12em',
+                lineHeight: 1.2,
               }}
             >
               OKADA Takeo
@@ -123,7 +110,7 @@ function Home() {
 
             <Typography
               variant="h6"
-              sx={{ color: 'var(--hero-tagline)', mt: 3, mb: 0.5, lineHeight: 1.6, fontWeight: 700 }}
+              sx={{ color: 'var(--hero-tagline)', mt: 3, mb: 0.5, lineHeight: 1.6, fontWeight: 600 }}
             >
               VLM × 外観検査を研究中
             </Typography>

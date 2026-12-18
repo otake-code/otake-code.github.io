@@ -99,7 +99,7 @@ const Skills = () => {
         </motion.div>
 
         {/* 研究で日常的に使用 */}
-        <Typography variant="h6" component="h3" sx={{ mb: 2, borderLeft: '4px solid var(--accent-fill)', pl: 2, fontWeight: 700 }}>
+        <Typography variant="h6" component="h3" sx={{ mb: 2, borderLeft: '4px solid var(--accent-fill)', pl: 2, fontWeight: 600 }}>
           研究で日常的に使用
         </Typography>
         <Grid container spacing={2} sx={{ mb: 5 }}>
@@ -124,12 +124,14 @@ const Skills = () => {
                     backdropFilter: 'var(--glass-blur)',
                     boxShadow: 'var(--card-shadow)',
                     border: '1px solid var(--border)',
-                    borderRadius: 3,
+                    borderRadius: 4,
                   }}
                 >
-                  <SkillIcon skill={skill} size={36} />
+                  <Box sx={{ width: 44, height: 44, flexShrink: 0, borderRadius: '8px', background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <SkillIcon skill={skill} size={26} />
+                  </Box>
                   <Box>
-                    <Typography sx={{ fontWeight: 700, lineHeight: 1.3 }}>{skill.name}</Typography>
+                    <Typography sx={{ fontWeight: 600, lineHeight: 1.3 }}>{skill.name}</Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
                       {skill.description}
                     </Typography>

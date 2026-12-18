@@ -1,15 +1,17 @@
 // src/components/Projects.js
 import React from 'react';
-import { Box, Typography, Container, Grid, Card, CardContent, CardMedia, CardActions, Button } from '@mui/material';
+import { Box, Typography, Container, Grid, Card, CardContent, CardMedia, Button } from '@mui/material';
 import { motion } from 'framer-motion';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import NorthEastIcon from '@mui/icons-material/NorthEast';
+import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import Tag from './Tag';
 
 const projects = [
   {
     title: 'カフェ提案アプリ',
-    description: '生成AIを用いて、個人の好みに合わせたカフェを提案。\nHack Aichi 2024 審査員賞を受賞。',
+    description: '生成AIを用いて、個人の好みに合わせたカフェを提案。',
+    award: 'Hack Aichi 2024 審査員賞',
 
     image: `${process.env.PUBLIC_URL}/images/project-cafe.webp`,
     link: 'https://github.com/otake-code/HackAichi',
@@ -70,16 +72,17 @@ const Projects = () => {
                     height: '100%',
                     display: 'flex',
                     flexDirection: 'row',
+                    alignItems: 'stretch',
                     background: 'var(--surface)',
                     backdropFilter: 'var(--glass-blur)',
-                  boxShadow: 'var(--card-shadow)',
+                    boxShadow: 'var(--card-shadow)',
                     border: '1px solid var(--border)',
                     borderRadius: 4,
                     overflow: 'hidden',
                   }}
                 >
-                  {/* 縦長（2:3）のイラストなので、左に縦長のまま全体を見せる */}
-                  <Box sx={{ width: { xs: '38%', sm: '40%' }, flexShrink: 0, alignSelf: 'flex-start', aspectRatio: '2 / 3', borderRight: '1px solid var(--border)' }}>
+                  {/* 画像はどれも 3:4 の枠にそろえ、左に置く */}
+                  <Box sx={{ width: { xs: '34%', sm: '32%' }, flexShrink: 0, alignSelf: 'flex-start', aspectRatio: '3 / 4', borderRight: '1px solid var(--border)' }}>
                     <CardMedia
                       component="img"
                       image={proj.image}
@@ -90,11 +93,31 @@ const Projects = () => {
                   </Box>
 
                   <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, minWidth: 0 }}>
-                  <CardContent sx={{ flexGrow: 1, p: { xs: 2, sm: 2.5 } }}>
-                    <Typography variant="h5" gutterBottom fontWeight="bold" sx={{ color: 'var(--text)', fontSize: { xs: '1.1rem', sm: '1.4rem' } }}>
+                  <CardContent sx={{ p: { xs: 2, sm: 2.5 }, '&:last-child': { pb: { xs: 2, sm: 2.5 } } }}>
+                    <Typography variant="h5" fontWeight={600} sx={{ color: 'var(--text)', fontSize: { xs: '1.05rem', sm: '1.25rem' }, mb: 1 }}>
                       {proj.title}
                     </Typography>
-                    <Box sx={{ mb: 2, display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                    {proj.award && (
+                      <Box
+                        sx={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 0.5,
+                          mb: 1.25,
+                          px: 1,
+                          py: 0.4,
+                          borderRadius: '4px',
+                          background: 'var(--accent-tint)',
+                          color: 'var(--accent)',
+                          fontSize: '0.82rem',
+                          fontWeight: 600,
+                        }}
+                      >
+                        <EmojiEventsOutlinedIcon sx={{ fontSize: 17 }} />
+                        {proj.award}
+                      </Box>
+                    )}
+                    <Box sx={{ mb: 1.5, display: 'flex', gap: 0.75, flexWrap: 'wrap' }}>
                       {proj.tags && proj.tags.map((tag) => (
                         <Tag key={tag}>{tag}</Tag>
                       ))}
@@ -102,10 +125,10 @@ const Projects = () => {
                     <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7, whiteSpace: 'pre-line' }}>
                       {proj.description}
                     </Typography>
-                  </CardContent>
 
-                  <CardActions sx={{ p: { xs: 2, sm: 2.5 }, pt: 0 }}>
+                    {/* ボタンは説明文のすぐ下に置く（カードの下端に押しやらない） */}
                     <Button
+                      size="small"
                       variant="outlined"
                       startIcon={<GitHubIcon />}
                       endIcon={<NorthEastIcon sx={{ fontSize: '1rem !important' }} />}
@@ -113,6 +136,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       sx={{
+                        mt: 2,
                         color: 'var(--text)',
                         borderColor: 'var(--border-strong)',
                         '&:hover': { borderColor: 'var(--accent)', background: 'var(--accent-soft)' },
@@ -120,14 +144,7 @@ const Projects = () => {
                     >
                       GitHub で見る
                     </Button>
-                    {/* <Button
-                      variant="outlined"
-                      startIcon={<LaunchIcon />}
-                      fullWidth
-                    >
-                      Demo
-                    </Button> */}
-                  </CardActions>
+                  </CardContent>
                   </Box>
                 </Card>
               </motion.div>
