@@ -6,7 +6,9 @@ const Footer = () => {
     <Box
       component="footer"
       sx={{
-        py: 4,
+        pt: 4,
+        // スマホでは右下の「上へ戻る」ボタンに文字が隠れないよう、下に余白を取る
+        pb: { xs: 10, md: 4 },
         background: 'var(--header-bg)',
         borderTop: '1px solid var(--border)',
       }}

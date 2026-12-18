@@ -41,7 +41,7 @@ function App() {
               wordBreak: 'auto-phrase',
               lineBreak: 'strict',
             },
-            'h1, h2, h3, h4, h5, h6': { textWrap: 'balance' },
+            'h1, h2, h3': { textWrap: 'balance' },
             'p': { textWrap: 'pretty' },
             '::-webkit-scrollbar': { width: 8 },
             '::-webkit-scrollbar-track': { background: 'var(--bg)' },

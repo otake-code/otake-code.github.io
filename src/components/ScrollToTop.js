@@ -32,6 +32,9 @@ function ScrollToTop() {
           aria-label="ページの上部へ戻る"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           sx={{
+            width: { xs: 44, md: 48 },
+            height: { xs: 44, md: 48 },
+            minHeight: 0,
             background: 'var(--surface-strong)',
             backdropFilter: 'blur(8px)',
             border: '1px solid var(--border-strong)',

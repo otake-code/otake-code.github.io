@@ -131,7 +131,7 @@ const Publications = () => {
                   }
                 }}
               >
-                <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 600, letterSpacing: '0.08em' }}>
+                <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 600, letterSpacing: '0.08em', fontSize: '0.8rem' }}>
                   {pub.year}
                 </Typography>
                 <Typography variant="h6" gutterBottom sx={{ color: 'var(--text)', fontWeight: 600 }}>
@@ -151,6 +151,7 @@ const Publications = () => {
                     rel="noopener noreferrer"
                     sx={{
                       display: 'inline-flex',
+                      minHeight: 40,
                       alignItems: 'center',
                       color: 'var(--accent)',
                       textDecoration: 'underline',

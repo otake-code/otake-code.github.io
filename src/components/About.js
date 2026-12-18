@@ -266,16 +266,11 @@ const About = () => {
                   borderRadius: 4,
                 }}
               >
-                {/* 名前と肩書き、その右に連絡先のアイコンボタン */}
-                <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2, mb: 2 }}>
-                  <Box>
-                    <Typography variant="h5" color="primary" gutterBottom fontWeight={600} sx={{ mb: 1 }}>
-                      Okada Takeo
-                    </Typography>
-                    <Typography variant="h6" color="text.secondary" sx={{ fontSize: '1.1rem' }}>
-                      Gifu University Student | Researcher
-                    </Typography>
-                  </Box>
+                {/* 名前とその右に連絡先のアイコンボタン。肩書きは下の行で横幅いっぱいに使う */}
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 1 }}>
+                  <Typography variant="h5" color="primary" fontWeight={600}>
+                    Okada Takeo
+                  </Typography>
                   <Box sx={{ display: 'flex', gap: 1, flexShrink: 0 }}>
                     {[
                       { label: 'メールを送る', href: `mailto:${EMAIL}`, icon: <MailOutlineIcon fontSize="small" /> },
@@ -301,6 +296,9 @@ const About = () => {
                     ))}
                   </Box>
                 </Box>
+                <Typography variant="h6" color="text.secondary" sx={{ fontSize: '1.05rem', mb: 2 }}>
+                  Gifu University Student | Researcher
+                </Typography>
                 <Typography variant="body1" paragraph sx={{ lineHeight: 1.8, fontSize: '1rem', mb: 2 }}>
                   情報系専攻の岡田です。Vision &amp; Languageの研究に取り組んでいます。<br />
                   最新のAI技術を活用した、実世界の問題解決に興味があります。

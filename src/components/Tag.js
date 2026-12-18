@@ -13,7 +13,7 @@ const Tag = ({ children }) => (
       borderRadius: '4px',
       background: 'var(--accent-soft)',
       color: 'var(--text-muted)',
-      fontSize: '0.78rem',
+      fontSize: '0.82rem',
       fontWeight: 500,
       lineHeight: 1.6,
       cursor: 'default',

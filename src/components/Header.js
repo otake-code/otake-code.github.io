@@ -36,7 +36,7 @@ function ModeToggle() {
   const label = mode === 'dark' ? 'ライトモードにする' : 'ダークモードにする';
   return (
     <Tooltip title={label}>
-      <IconButton onClick={toggle} aria-label={label} sx={{ color: 'var(--text-muted)', '&:hover': { color: 'var(--text)' } }}>
+      <IconButton onClick={toggle} aria-label={label} sx={{ width: 44, height: 44, color: 'var(--text-muted)', '&:hover': { color: 'var(--text)' } }}>
         {mode === 'dark' ? <LightModeOutlinedIcon fontSize="small" /> : <DarkModeOutlinedIcon fontSize="small" />}
       </IconButton>
     </Tooltip>

@@ -237,6 +237,9 @@ const PhotoCarousel = ({ images, positions = [], index, onIndexChange, onOpen })
               borderRadius: 4,
               backgroundColor: i === index ? 'var(--hero-dot-active)' : 'var(--hero-dot)',
               transition: 'width 0.3s ease, background-color 0.3s ease',
+              position: 'relative',
+              // 見た目は小さいまま、指で押せる範囲を広げる
+              '&::after': { content: '""', position: 'absolute', inset: '-16px -6px' },
               '&:hover': { backgroundColor: 'var(--hero-dot-active)' },
             }}
           />
