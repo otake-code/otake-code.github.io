@@ -1,6 +1,8 @@
 // src/components/About.js
 import React, { useRef } from 'react';
-import { Box, Typography, Container, Grid, Paper, Button } from '@mui/material';
+import { Box, Typography, Container, Grid, Paper, Button, IconButton, Tooltip } from '@mui/material';
+import MailOutlineIcon from '@mui/icons-material/MailOutline';
+import { EMAIL, GITHUB_URL } from '../links';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import ThreeSixtyIcon from '@mui/icons-material/ThreeSixty';
 import Tag from './Tag';
@@ -264,12 +266,41 @@ const About = () => {
                   borderRadius: 4,
                 }}
               >
-                <Typography variant="h5" color="primary" gutterBottom fontWeight={600} sx={{ mb: 1 }}>
-                  Okada Takeo
-                </Typography>
-                <Typography variant="h6" color="text.secondary" gutterBottom sx={{ mb: 2, fontSize: '1.1rem' }}>
-                  Gifu University Student | Researcher
-                </Typography>
+                {/* 名前と肩書き、その右に連絡先のアイコンボタン */}
+                <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2, mb: 2 }}>
+                  <Box>
+                    <Typography variant="h5" color="primary" gutterBottom fontWeight={600} sx={{ mb: 1 }}>
+                      Okada Takeo
+                    </Typography>
+                    <Typography variant="h6" color="text.secondary" sx={{ fontSize: '1.1rem' }}>
+                      Gifu University Student | Researcher
+                    </Typography>
+                  </Box>
+                  <Box sx={{ display: 'flex', gap: 1, flexShrink: 0 }}>
+                    {[
+                      { label: 'メールを送る', href: `mailto:${EMAIL}`, icon: <MailOutlineIcon fontSize="small" /> },
+                      { label: 'GitHub ↗', href: GITHUB_URL, icon: <GitHubIcon fontSize="small" />, external: true },
+                    ].map((l) => (
+                      <Tooltip key={l.label} title={l.label} arrow>
+                        <IconButton
+                          component="a"
+                          href={l.href}
+                          aria-label={l.label}
+                          {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          sx={{
+                            width: 40,
+                            height: 40,
+                            color: 'var(--text)',
+                            border: '1px solid var(--border-strong)',
+                            '&:hover': { color: 'var(--accent)', borderColor: 'var(--accent)', background: 'var(--accent-soft)' },
+                          }}
+                        >
+                          {l.icon}
+                        </IconButton>
+                      </Tooltip>
+                    ))}
+                  </Box>
+                </Box>
                 <Typography variant="body1" paragraph sx={{ lineHeight: 1.8, fontSize: '1rem', mb: 2 }}>
                   情報系専攻の岡田です。Vision &amp; Languageの研究に取り組んでいます。<br />
                   最新のAI技術を活用した、実世界の問題解決に興味があります。

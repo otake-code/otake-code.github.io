@@ -66,6 +66,7 @@ const Projects = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
+                style={{ height: '100%' }}
               >
                 <Card
                   sx={{
@@ -81,14 +82,16 @@ const Projects = () => {
                     overflow: 'hidden',
                   }}
                 >
-                  {/* 画像はどれも 3:4 の枠にそろえ、左に置く */}
-                  <Box sx={{ width: { xs: '34%', sm: '32%' }, flexShrink: 0, alignSelf: 'flex-start', aspectRatio: '3 / 4', borderRight: '1px solid var(--border)' }}>
+                  {/* 画像は左に置き、カードの高さいっぱいに伸ばす（文字が多くても下に隙間ができない）。
+                      文字が少ないカードでも 3:4 より低くならないよう、見えない下敷きで最低の高さを取る */}
+                  <Box sx={{ position: 'relative', width: { xs: '34%', sm: '32%' }, flexShrink: 0, alignSelf: 'stretch', borderRight: '1px solid var(--border)' }}>
+                    <Box sx={{ paddingTop: '133.33%' }} />
                     <CardMedia
                       component="img"
                       image={proj.image}
                       alt={proj.title}
                       loading="lazy"
-                      sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: proj.imagePosition || 'center' }}
                     />
                   </Box>
 

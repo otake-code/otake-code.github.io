@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import NorthEastIcon from '@mui/icons-material/NorthEast';
 import EmailIcon from '@mui/icons-material/Email';
+import { EMAIL, GITHUB_URL } from '../links';
 
 const Contact = () => {
   return (
@@ -63,7 +64,7 @@ const Contact = () => {
                   variant="outlined"
                   size="large"
                   startIcon={<EmailIcon />}
-                  href="mailto:okada@cv.info.gifu-u.ac.jp"
+                  href={`mailto:${EMAIL}`}
                   sx={{
                     borderColor: 'var(--border-strong)',
                     color: 'var(--text)',
@@ -87,7 +88,7 @@ const Contact = () => {
                   size="large"
                   startIcon={<GitHubIcon />}
                   endIcon={<NorthEastIcon />}
-                  href="https://github.com/otake-code"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   sx={{
