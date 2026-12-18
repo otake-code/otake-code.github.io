@@ -13,7 +13,7 @@ const projects = [
     description: '生成AIを用いて、個人の好みに合わせたカフェを提案。',
     award: 'Hack Aichi 2024 審査員賞',
 
-    image: `${process.env.PUBLIC_URL}/images/project-cafe.webp`,
+    image: `${process.env.PUBLIC_URL}/images/project-cafe-2.webp`,
     link: 'https://github.com/otake-code/HackAichi',
     tags: ['Python','React', 'OpenAI API', 'Google Maps API']
   },
