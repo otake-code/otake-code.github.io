@@ -99,10 +99,11 @@ function Home() {
               sx={{
                 color: 'var(--hero-muted)',
                 fontFamily: '"Inter", sans-serif',
-                fontSize: { xs: '2rem', md: '2.6rem' },
-                fontWeight: 600,
-                letterSpacing: '0.12em',
-                lineHeight: 1.2,
+                // 漢字の氏名があったときのローマ字と同じ大きさ・字間
+                fontSize: { xs: '1rem', md: '1.15rem' },
+                fontWeight: 400,
+                letterSpacing: '0.18em',
+                lineHeight: 1.5,
               }}
             >
               OKADA Takeo
