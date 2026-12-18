@@ -54,7 +54,7 @@ function App() {
         >
           <Header />
 
-          <Box sx={{ zIndex: 1, paddingTop: '80px' }}>
+          <Box sx={{ zIndex: 1, paddingTop: { xs: '57px', sm: '65px' } }}>
             <Home />
             <About />
             <Projects />

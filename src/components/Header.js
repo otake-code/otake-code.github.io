@@ -81,8 +81,11 @@ function Header() {
 
   const scrollToSection = (sectionId) => {
     const section = document.getElementById(sectionId);
-    if (section) {
-      const offsetKey = sectionId === 'home' ? 0 : 80; // Offset for fixed header
+    if (sectionId === 'home') {
+      // Home はページの一番上まで戻す（ヒーローの位置で止めると、まだ上にスクロールできてしまう）
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (section) {
+      const offsetKey = 80; // Offset for fixed header
       const elementPosition = section.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - offsetKey;
 

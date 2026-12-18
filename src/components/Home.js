@@ -49,7 +49,7 @@ function Home() {
       sx={{
         position: 'relative',
         width: '100vw',
-        minHeight: { xs: 'calc(100svh - 80px)', md: 'calc(100vh - 80px)' },
+        minHeight: { xs: 'calc(100svh - 57px)', sm: 'calc(100svh - 65px)', md: 'calc(100vh - 65px)' },
         py: { xs: 5, md: 6 },
         overflow: 'hidden',
         display: 'flex',
