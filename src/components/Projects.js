@@ -71,11 +71,11 @@ const Projects = () => {
                     display: 'flex',
                     flexDirection: 'row',
                     background: 'var(--surface)',
-                    backdropFilter: 'blur(10px)',
+                    backdropFilter: 'var(--glass-blur)',
+                  boxShadow: 'var(--card-shadow)',
                     border: '1px solid var(--border)',
                     borderRadius: 4,
                     overflow: 'hidden',
-                    boxShadow: 'none',
                   }}
                 >
                   {/* 縦長（2:3）のイラストなので、左に縦長のまま全体を見せる */}

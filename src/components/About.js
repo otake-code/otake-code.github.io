@@ -258,7 +258,8 @@ const About = () => {
                 sx={{
                   p: { xs: 2.5, md: 3 },
                   background: 'var(--surface)',
-                  backdropFilter: 'blur(10px)',
+                  backdropFilter: 'var(--glass-blur)',
+                  boxShadow: 'var(--card-shadow)',
                   border: '1px solid var(--border)',
                   borderRadius: 4,
                 }}

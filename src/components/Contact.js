@@ -46,7 +46,8 @@ const Contact = () => {
             sx={{
               p: { xs: 3, md: 4.5 },
               background: 'var(--surface)',
-              backdropFilter: 'blur(20px)',
+              backdropFilter: 'var(--glass-blur)',
+                  boxShadow: 'var(--card-shadow)',
               border: '1px solid var(--border)',
               borderRadius: 4,
               textAlign: 'center'

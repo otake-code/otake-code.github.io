@@ -23,6 +23,8 @@ const slidePositions = ['45% 40%', '78% 50%', '50% 50%', '50% 45%'];
 // ヒーローの枠付きボタン（暗い背景の上なので白系で固定）
 const outlinedSx = {
   color: 'var(--hero-outline)',
+  background: 'var(--hero-outline-bg)',
+  backdropFilter: 'blur(8px)',
   borderColor: 'var(--hero-outline-border)',
   '&:hover': { borderColor: 'var(--hero-outline)', background: 'var(--hero-outline-hover)' },
 };

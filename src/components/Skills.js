@@ -121,6 +121,8 @@ const Skills = () => {
                     alignItems: 'center',
                     gap: 2,
                     background: 'var(--surface)',
+                    backdropFilter: 'var(--glass-blur)',
+                    boxShadow: 'var(--card-shadow)',
                     border: '1px solid var(--border)',
                     borderRadius: 3,
                   }}

@@ -47,7 +47,8 @@ function App() {
             display: 'flex',
             flexDirection: 'column',
             minHeight: '100vh',
-            background: 'var(--bg)',
+            background: 'var(--page-bg)',
+            backgroundAttachment: 'fixed',
             position: 'relative',
             overflow: 'hidden',
           }}
