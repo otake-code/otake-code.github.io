@@ -235,9 +235,9 @@ const PhotoCarousel = ({ images, positions = [], index, onIndexChange, onOpen })
               width: i === index ? 22 : 8,
               height: 8,
               borderRadius: 4,
-              backgroundColor: i === index ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.4)',
+              backgroundColor: i === index ? 'var(--hero-dot-active)' : 'var(--hero-dot)',
               transition: 'width 0.3s ease, background-color 0.3s ease',
-              '&:hover': { backgroundColor: 'rgba(255,255,255,0.75)' },
+              '&:hover': { backgroundColor: 'var(--hero-dot-active)' },
             }}
           />
         ))}

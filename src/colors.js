@@ -18,8 +18,24 @@ export const palettes = {
     'on-accent': '#142231',
     shadow: 'rgba(0, 0, 0, 0.35)',
     scrollbar: '#3d4b5d',
+    // ヒーロー（夜景をぼかした暗い背景）
+    'hero-base': '#161f2b',
+    'hero-filter': 'blur(28px) brightness(0.5) saturate(1.1)',
+    'hero-overlay': 'linear-gradient(to right, rgba(22, 31, 43, 0.85) 0%, rgba(22, 31, 43, 0.45) 55%, rgba(22, 31, 43, 0.2) 100%)',
+    'hero-label': '#eadfcd',
+    'hero-name': '#eadfcd',
+    'hero-tagline': '#ffffff',
+    'hero-muted': 'rgba(255, 255, 255, 0.78)',
+    'hero-btn-bg': 'rgba(255, 255, 255, 0.92)',
+    'hero-btn-text': '#1c2633',
+    'hero-btn-hover': '#ffffff',
+    'hero-outline': '#ffffff',
+    'hero-outline-border': 'rgba(255, 255, 255, 0.45)',
+    'hero-outline-hover': 'rgba(255, 255, 255, 0.08)',
+    'hero-dot': 'rgba(255, 255, 255, 0.4)',
+    'hero-dot-active': 'rgba(255, 255, 255, 0.9)',
   },
-  // ライトは紙と墨。色のアクセントは使わず、強調は太さと下線で表す
+  // ライトは紙と墨に、くすんだ青を要点（日付・リンク・線・ボタン）だけに使う。背景は塗らない
   light: {
     bg: '#f6f3ee',
     'header-bg': 'rgba(246, 243, 238, 0.9)',
@@ -30,21 +46,30 @@ export const palettes = {
     text: '#24211d',
     'text-muted': '#55504a',
     'text-subtle': '#77716a',
-    accent: '#24211d',
-    'accent-hover': '#3d3934',
+    accent: '#2f6c94',
+    'accent-hover': '#245a7d',
     'accent-soft': 'rgba(40, 33, 25, 0.05)',
-    'accent-border': 'rgba(40, 33, 25, 0.3)',
-    'on-accent': '#f6f3ee',
+    'accent-border': 'rgba(47, 108, 148, 0.35)',
+    'on-accent': '#ffffff',
     shadow: 'rgba(40, 33, 25, 0.08)',
     scrollbar: '#cfc8bd',
+    // ヒーロー（写真をぼかして紙の色を重ねた明るい背景）
+    'hero-base': '#f6f3ee',
+    'hero-filter': 'blur(28px) brightness(1.1) saturate(0.85)',
+    'hero-overlay': 'linear-gradient(to right, rgba(246, 243, 238, 0.95) 0%, rgba(246, 243, 238, 0.78) 55%, rgba(246, 243, 238, 0.5) 100%)',
+    'hero-label': '#2f6c94',
+    'hero-name': '#24211d',
+    'hero-tagline': '#2f6c94',
+    'hero-muted': '#55504a',
+    'hero-btn-bg': '#2f6c94',
+    'hero-btn-text': '#ffffff',
+    'hero-btn-hover': '#245a7d',
+    'hero-outline': '#24211d',
+    'hero-outline-border': 'rgba(40, 33, 25, 0.3)',
+    'hero-outline-hover': 'rgba(40, 33, 25, 0.05)',
+    'hero-dot': 'rgba(40, 33, 25, 0.25)',
+    'hero-dot-active': '#2f6c94',
   },
-};
-
-// ヒーロー（夜景写真の上）はどちらのモードでも暗いままにする
-export const hero = {
-  text: '#ffffff',
-  muted: 'rgba(255, 255, 255, 0.78)',
-  accent: '#eadfcd',
 };
 
 export const cssVariables = (mode) =>

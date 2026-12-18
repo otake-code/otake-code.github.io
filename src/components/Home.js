@@ -10,7 +10,6 @@ import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import PhotoCarousel from './PhotoCarousel';
 import MyGallery from './MyGallery';
 import EntryAnimation from './EntryAnimation';
-import { hero } from '../colors';
 
 const slideImages = [
   `${process.env.PUBLIC_URL}/images/slide1.webp`,
@@ -23,9 +22,9 @@ const slidePositions = ['45% 40%', '78% 50%', '50% 50%', '50% 45%'];
 
 // ヒーローの枠付きボタン（暗い背景の上なので白系で固定）
 const outlinedSx = {
-  color: 'white',
-  borderColor: 'rgba(255,255,255,0.45)',
-  '&:hover': { borderColor: 'white', background: 'rgba(255,255,255,0.08)' },
+  color: 'var(--hero-outline)',
+  borderColor: 'var(--hero-outline-border)',
+  '&:hover': { borderColor: 'var(--hero-outline)', background: 'var(--hero-outline-hover)' },
 };
 
 const scrollToSection = (sectionId) => {
@@ -54,7 +53,8 @@ function Home() {
         overflow: 'hidden',
         display: 'flex',
         alignItems: 'center',
-        background: '#161f2b',
+        background: 'var(--hero-base)',
+        transition: 'background 0.3s ease',
       }}
     >
       {/* 背景：中央の写真をぼかして暗くしたもの（カルーセルと一緒に切り替わる） */}
@@ -74,7 +74,7 @@ function Home() {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              filter: 'blur(28px) brightness(0.5) saturate(1.1)',
+              filter: 'var(--hero-filter)',
               transform: 'scale(1.15)',
             }}
           />
@@ -83,7 +83,7 @@ function Home() {
           sx={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(to right, rgba(22, 31, 43, 0.85) 0%, rgba(22, 31, 43, 0.45) 55%, rgba(22, 31, 43, 0.2) 100%)',
+            background: 'var(--hero-overlay)',
           }}
         />
       </Box>
@@ -97,7 +97,7 @@ function Home() {
             <Typography
               variant="h1"
               sx={{
-                color: hero.accent,
+                color: 'var(--hero-name)',
                 fontFamily: '"Noto Sans JP", sans-serif',
                 fontSize: { xs: '2.6rem', md: '3.6rem' },
                 fontWeight: 800,
@@ -109,7 +109,7 @@ function Home() {
             </Typography>
             <Typography
               sx={{
-                color: hero.muted,
+                color: 'var(--hero-muted)',
                 fontFamily: '"Outfit", sans-serif',
                 fontSize: { xs: '1rem', md: '1.15rem' },
                 letterSpacing: '0.18em',
@@ -121,11 +121,11 @@ function Home() {
 
             <Typography
               variant="h6"
-              sx={{ color: 'white', mt: 3, mb: 0.5, lineHeight: 1.6, fontWeight: 700 }}
+              sx={{ color: 'var(--hero-tagline)', mt: 3, mb: 0.5, lineHeight: 1.6, fontWeight: 700 }}
             >
               VLM × 外観検査を研究中
             </Typography>
-            <Typography sx={{ color: hero.muted, mb: 3, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
+            <Typography sx={{ color: 'var(--hero-muted)', mb: 3, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
               岐阜大学大学院 自然科学技術研究科｜修士課程
             </Typography>
 
@@ -135,7 +135,7 @@ function Home() {
                 size="large"
                 onClick={() => scrollToSection('projects')}
                 endIcon={<ArrowDownwardIcon />}
-                sx={{ background: 'rgba(255,255,255,0.92)', color: '#1c2633', '&:hover': { background: '#fff' } }}
+                sx={{ background: 'var(--hero-btn-bg)', color: 'var(--hero-btn-text)', '&:hover': { background: 'var(--hero-btn-hover)' } }}
               >
                 Projects
               </Button>
