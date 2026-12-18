@@ -250,7 +250,7 @@ function Header() {
             right: 0,
             bottom: 0,
             height: 2,
-            background: 'var(--accent)',
+            background: 'var(--accent-fill)',
           }}
         />
       </AppBar>

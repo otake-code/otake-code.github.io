@@ -348,7 +348,7 @@ const About = () => {
                             height: 14,
                             borderRadius: '50%',
                             background: 'var(--bg)',
-                            border: '3px solid var(--accent)',
+                            border: '3px solid var(--accent-fill)',
                             
                             zIndex: 1
                           }}

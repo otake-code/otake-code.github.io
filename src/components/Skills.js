@@ -99,7 +99,7 @@ const Skills = () => {
         </motion.div>
 
         {/* 研究で日常的に使用 */}
-        <Typography variant="h6" component="h3" sx={{ mb: 2, borderLeft: '4px solid var(--accent)', pl: 2, fontWeight: 700 }}>
+        <Typography variant="h6" component="h3" sx={{ mb: 2, borderLeft: '4px solid var(--accent-fill)', pl: 2, fontWeight: 700 }}>
           研究で日常的に使用
         </Typography>
         <Grid container spacing={2} sx={{ mb: 5 }}>
