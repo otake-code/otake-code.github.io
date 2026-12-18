@@ -14,13 +14,16 @@ const projects = [
     award: 'Hack Aichi 2024 審査員賞',
 
     image: `${process.env.PUBLIC_URL}/images/project-cafe-2.webp`,
+    // 画像の上端・下端の色（画像を切り抜かずに全体を見せ、余った部分をこの色で埋める）
+    imageEdges: ['#fef8f1', '#f2eade'],
     link: 'https://github.com/otake-code/HackAichi',
     tags: ['Python','React', 'OpenAI API', 'Google Maps API']
   },
   {
     title: '高齢者検知システム',
     description: '顔認識によって高齢者の外出を検知し、ドアの施錠と家族への通知を行うシステム。',
-    image: `${process.env.PUBLIC_URL}/images/project-elder.webp`,
+    image: `${process.env.PUBLIC_URL}/images/project-elder-2.webp`,
+    imageEdges: ['#fbe6d3', '#ebb585'],
     link: 'https://github.com/otake-code/facial-recognition-system',
     tags: ['Python', 'OpenCV', 'Raspberry Pi']
   },
@@ -82,16 +85,26 @@ const Projects = () => {
                     overflow: 'hidden',
                   }}
                 >
-                  {/* 画像は左に置き、カードの高さいっぱいに伸ばす（文字が多くても下に隙間ができない）。
-                      文字が少ないカードでも 3:4 より低くならないよう、見えない下敷きで最低の高さを取る */}
-                  <Box sx={{ position: 'relative', width: { xs: '34%', sm: '32%' }, flexShrink: 0, alignSelf: 'stretch', borderRight: '1px solid var(--border)' }}>
+                  {/* 画像は左に置き、切り抜かずに全体を見せる（人物などが見切れないように）。
+                      枠はカードの高さいっぱいに伸ばし、最低でも 3:4 の高さを取る */}
+                  <Box
+                    sx={{
+                      position: 'relative',
+                      width: { xs: '38%', sm: '32%' },
+                      flexShrink: 0,
+                      alignSelf: 'stretch',
+                      borderRight: '1px solid var(--border)',
+                      // 画像より枠が縦に長いときの余白を、画像の上端・下端と同じ色で埋める
+                      background: proj.imageEdges ? `linear-gradient(to bottom, ${proj.imageEdges[0]} 50%, ${proj.imageEdges[1]} 50%)` : 'transparent',
+                    }}
+                  >
                     <Box sx={{ paddingTop: '133.33%' }} />
                     <CardMedia
                       component="img"
                       image={proj.image}
                       alt={proj.title}
                       loading="lazy"
-                      sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: proj.imagePosition || 'center' }}
+                      sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center' }}
                     />
                   </Box>
 
