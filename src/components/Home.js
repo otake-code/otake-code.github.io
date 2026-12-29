@@ -50,7 +50,7 @@ function Home() {
         position: 'relative',
         width: '100vw',
         minHeight: { xs: 'calc(100svh - 57px)', sm: 'calc(100svh - 65px)', md: 'calc(100vh - 65px)' },
-        py: { xs: 5, md: 6 },
+        py: { xs: 2, sm: 5, md: 6 },
         overflow: 'hidden',
         display: 'flex',
         alignItems: 'center',
@@ -90,9 +90,9 @@ function Home() {
       </Box>
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
-        <Grid container spacing={{ xs: 5, md: 4 }} alignItems="center">
-          {/* 左：名前と紹介 */}
-          <Grid item xs={12} md={5}>
+        <Grid container spacing={{ xs: 3, sm: 5, md: 4 }} alignItems="center">
+          {/* PC は左、スマホは写真の下：名前と紹介、ボタン */}
+          <Grid item xs={12} md={5} sx={{ order: { xs: 2, md: 1 } }}>
             {/* 名前はローマ字だけにする */}
             <Typography
               variant="h1"
@@ -111,11 +111,11 @@ function Home() {
 
             <Typography
               variant="h6"
-              sx={{ color: 'var(--hero-tagline)', mt: 3, mb: 0.5, lineHeight: 1.6, fontWeight: 600 }}
+              sx={{ color: 'var(--hero-tagline)', mt: { xs: 1.5, sm: 3 }, mb: 0.5, lineHeight: 1.6, fontWeight: 600 }}
             >
               VLM × 外観検査を研究中
             </Typography>
-            <Typography sx={{ color: 'var(--hero-muted)', mb: 3, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
+            <Typography sx={{ color: 'var(--hero-muted)', mb: { xs: 2, sm: 3 }, fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
               岐阜大学大学院 自然科学技術研究科｜修士課程
             </Typography>
 
@@ -164,8 +164,8 @@ function Home() {
             </Box>
           </Grid>
 
-          {/* 右：写真のカルーセル */}
-          <Grid item xs={12} md={7}>
+          {/* PC は右、スマホは一番上：写真のカルーセル */}
+          <Grid item xs={12} md={7} sx={{ order: { xs: 1, md: 2 } }}>
             <PhotoCarousel
               images={slideImages}
               positions={slidePositions}

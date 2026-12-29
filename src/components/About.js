@@ -300,8 +300,8 @@ const About = () => {
                   Gifu University Student | Researcher
                 </Typography>
                 <Typography variant="body1" paragraph sx={{ lineHeight: 1.8, fontSize: '1rem', mb: 2 }}>
-                  情報系専攻の岡田です。Vision &amp; Languageの研究に取り組んでいます。<br />
-                  最新のAI技術を活用した、実世界の問題解決に興味があります。
+                  情報系専攻の岡田です。<br />画像と言語を扱えるマルチモーダル生成AI（VLM）の研究に取り組んでいます。<br />
+                  最新のAI技術を用いた、社会課題の解決に興味があります。
                 </Typography>
                 <Typography variant="body1" paragraph sx={{ lineHeight: 1.8, fontSize: '1rem', mb: 3 }}>
                   趣味は写真撮影と旅行です。<br />
@@ -326,16 +326,8 @@ const About = () => {
                   <Typography variant="h6" color="primary" gutterBottom sx={{ mb: 2, fontWeight: 600, fontSize: '1.1rem' }}>
                     Education & Experience
                   </Typography>
-                  <Box sx={{ position: 'relative', ml: 1, pl: 4, py: 0.5 }}>
-                    {/* 経歴の縦線：見えたら上から下へ伸びる */}
-                    <motion.div
-                      aria-hidden="true"
-                      initial={{ scaleY: 0 }}
-                      whileInView={{ scaleY: 1 }}
-                      viewport={{ once: true, margin: '-60px' }}
-                      transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 2, background: 'var(--accent-border)', transformOrigin: 'top' }}
-                    />
+                  {/* 見えたら、丸 → 次の丸への線 → 次の丸、の順に上からつながっていく */}
+                  <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}>
                     {[
                       {
                         period: '2025.04 – 現在',
@@ -352,48 +344,67 @@ const About = () => {
                         title: '学士課程（工学）',
                         org: '岐阜大学 – 工学部 電気電子・情報工学科 情報コース'
                       }
-                    ].map((item, index) => (
-                      <Box
-                        key={index}
-                        component={motion.div}
-                        initial={{ opacity: 0, x: 16 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-60px' }}
-                        transition={{ duration: 0.5, delay: 0.45 + index * 0.3, ease: 'easeOut' }}
-                        sx={{ mb: 2.5, position: 'relative' }}
-                      >
+                    ].map((item, index, items) => (
+                      <Box key={index} sx={{ position: 'relative', pl: 5, pb: index < items.length - 1 ? 2.5 : 0 }}>
+                        {/* 次の丸の中心まで伸びる縦線（最後の項目には付けない） */}
+                        {index < items.length - 1 && (
+                          <Box
+                            component={motion.div}
+                            aria-hidden="true"
+                            variants={{
+                              hidden: { scaleY: 0 },
+                              show: { scaleY: 1, transition: { duration: 0.4, delay: 0.3 + index * 0.4, ease: 'easeInOut' } },
+                            }}
+                            sx={{
+                              position: 'absolute',
+                              left: 6,
+                              top: 13,
+                              height: '100%',
+                              width: 2,
+                              background: 'var(--accent-fill)',
+                              transformOrigin: 'top',
+                            }}
+                          />
+                        )}
                         {/* Dot：線が届いたところでぽんと出る */}
                         <Box
                           component={motion.div}
-                          initial={{ scale: 0 }}
-                          whileInView={{ scale: 1 }}
-                          viewport={{ once: true, margin: '-60px' }}
-                          transition={{ type: 'spring', stiffness: 400, damping: 15, delay: 0.45 + index * 0.3 }}
+                          aria-hidden="true"
+                          variants={{
+                            hidden: { scale: 0 },
+                            show: { scale: 1, transition: { type: 'spring', stiffness: 400, damping: 15, delay: 0.25 + index * 0.4 } },
+                          }}
                           sx={{
                             position: 'absolute',
-                            left: -41,
+                            left: 0,
                             top: 6,
                             width: 14,
                             height: 14,
                             borderRadius: '50%',
                             background: 'var(--bg)',
                             border: '3px solid var(--accent-fill)',
-                            
                             zIndex: 1
                           }}
                         />
-                        <Typography variant="subtitle2" sx={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.85rem' }}>
-                          {item.period}
-                        </Typography>
-                        <Typography variant="h6" sx={{ fontSize: '1rem', fontWeight: 600, mt: 0.2 }}>
-                          {item.title}
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.2, fontSize: '0.9rem' }}>
-                          {item.org}
-                        </Typography>
+                        <motion.div
+                          variants={{
+                            hidden: { opacity: 0, x: 16 },
+                            show: { opacity: 1, x: 0, transition: { duration: 0.5, delay: 0.25 + index * 0.4, ease: 'easeOut' } },
+                          }}
+                        >
+                          <Typography variant="subtitle2" sx={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.85rem' }}>
+                            {item.period}
+                          </Typography>
+                          <Typography variant="h6" sx={{ fontSize: '1rem', fontWeight: 600, mt: 0.2 }}>
+                            {item.title}
+                          </Typography>
+                          <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.2, fontSize: '0.9rem' }}>
+                            {item.org}
+                          </Typography>
+                        </motion.div>
                       </Box>
                     ))}
-                  </Box>
+                  </motion.div>
                 </Box>
               </Paper>
             </motion.div>

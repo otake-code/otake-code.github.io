@@ -2,7 +2,7 @@
 // 写真を横に回すカルーセル。位置を連続した値（pos）で持ち、ドラッグ中は指に付いて動き、
 // 離すと勢いのぶん回ってからばねでゆっくり止まる（余韻）。自動でも回り続ける。
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Box, IconButton, ButtonBase } from '@mui/material';
+import { Box, IconButton, ButtonBase, useMediaQuery } from '@mui/material';
 import { motion, animate, useMotionValue, useTransform, useMotionValueEvent } from 'framer-motion';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -11,6 +11,7 @@ import ZoomOutMapIcon from '@mui/icons-material/ZoomOutMap';
 const AUTO_MS = 4000;          // 自動で回る間隔
 const RESUME_MS = 6000;        // 操作のあと自動回転を再開するまで
 const SPRING = { type: 'spring', stiffness: 70, damping: 16, mass: 1 };     // 余韻のあるばね
+const SWIPE_START = 12;        // 指がこれだけ動いたら、横のスワイプか縦のスクロールかを決める（px）
 const AUTO_EASE = { duration: 1.6, ease: [0.16, 1, 0.3, 1] };               // 自動回転はゆっくり止まる
 
 // 中央からの差（-n/2〜n/2、小数のまま）
@@ -20,7 +21,7 @@ const circular = (i, pos, n) => {
   return d;
 };
 
-const Card = ({ src, i, n, pos, position, isCenter, onClick }) => {
+const Card = ({ src, i, n, pos, position, isCenter, isTouch, onClick }) => {
   const d = useTransform(pos, (p) => circular(i, p, n));
   const x = useTransform(d, (v) => `${v * 52}%`);
   const rotateY = useTransform(d, (v) => Math.max(-1.6, Math.min(1.6, v)) * -30);
@@ -49,10 +50,14 @@ const Card = ({ src, i, n, pos, position, isCenter, onClick }) => {
         zIndex,
       }}
     >
-      <ButtonBase
-        aria-label={isCenter ? `写真 ${i + 1} を拡大して見る` : `写真 ${i + 1} を中央に表示`}
-        tabIndex={isCenter ? 0 : -1}
-        onClick={onClick}
+      {/* スマホでは写真そのものは押せない（スクロール中に触れて開くのを防ぐ）。拡大は右下のボタンから */}
+      <Box
+        component={isTouch ? 'div' : ButtonBase}
+        {...(isTouch ? {} : {
+          'aria-label': isCenter ? `写真 ${i + 1} を拡大して見る` : `写真 ${i + 1} を中央に表示`,
+          tabIndex: isCenter ? 0 : -1,
+          onClick,
+        })}
         sx={{
           width: '100%',
           height: '100%',
@@ -78,6 +83,8 @@ const Card = ({ src, i, n, pos, position, isCenter, onClick }) => {
         {isCenter && (
           <Box
             className="zoom-hint"
+            component={isTouch ? ButtonBase : 'span'}
+            {...(isTouch ? { 'aria-label': `写真 ${i + 1} を拡大して見る`, onClick } : {})}
             sx={{
               position: 'absolute',
               right: 12,
@@ -85,8 +92,8 @@ const Card = ({ src, i, n, pos, position, isCenter, onClick }) => {
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: 36,
-              height: 36,
+              width: isTouch ? 44 : 36,
+              height: isTouch ? 44 : 36,
               borderRadius: '50%',
               background: 'rgba(0,0,0,0.55)',
               color: 'white',
@@ -96,13 +103,14 @@ const Card = ({ src, i, n, pos, position, isCenter, onClick }) => {
             <ZoomOutMapIcon sx={{ fontSize: 19 }} />
           </Box>
         )}
-      </ButtonBase>
+      </Box>
     </motion.div>
   );
 };
 
 const PhotoCarousel = ({ images, positions = [], index, onIndexChange, onOpen }) => {
   const n = images.length;
+  const isTouch = useMediaQuery('(hover: none) and (pointer: coarse)');
   const pos = useMotionValue(0);
   const anim = useRef(null);
   const stageRef = useRef(null);
@@ -173,13 +181,29 @@ const PhotoCarousel = ({ images, positions = [], index, onIndexChange, onOpen })
         ref={stageRef}
         component={motion.div}
         onPanStart={() => {
-          anim.current?.stop();
-          drag.current = { active: true, moved: true, start: pos.get() };
+          drag.current = { active: false, moved: true, start: 0, from: 0, vertical: false };
         }}
         onPan={(_, info) => {
-          pos.set(drag.current.start - info.offset.x / (cardWidth() * 0.6));
+          const s = drag.current;
+          if (s.vertical) return;
+          if (!s.active) {
+            // 縦に動いていたらページのスクロールとみなし、指を離すまで写真は動かさない
+            const ax = Math.abs(info.offset.x);
+            const ay = Math.abs(info.offset.y);
+            if (Math.max(ax, ay) < SWIPE_START) return;
+            if (ax < ay * 1.5) { s.vertical = true; return; }
+            anim.current?.stop();
+            s.active = true;
+            s.start = pos.get();
+            s.from = info.offset.x;
+          }
+          pos.set(s.start - (info.offset.x - s.from) / (cardWidth() * 0.6));
         }}
         onPanEnd={(_, info) => {
+          if (!drag.current.active) {
+            setTimeout(() => { drag.current.moved = false; }, 0);
+            return;
+          }
           drag.current.active = false;
           pauseAuto();
           // 速さに応じて何枚か先まで回し、ばねで止める（最大3枚）
@@ -190,7 +214,8 @@ const PhotoCarousel = ({ images, positions = [], index, onIndexChange, onOpen })
         }}
         sx={{
           position: 'relative',
-          height: { xs: 360, sm: 440, md: 560 },
+          // スマホは、下の名前とボタンまで最初の画面に収まるよう、残りの高さに合わせる（365px＝写真以外の高さ）
+          height: { xs: 'clamp(180px, calc(100svh - 365px), 400px)', sm: 440, md: 560 },
           perspective: '1400px',
           touchAction: 'pan-y',
           cursor: 'grab',
@@ -207,6 +232,7 @@ const PhotoCarousel = ({ images, positions = [], index, onIndexChange, onOpen })
             pos={pos}
             position={positions[i]}
             isCenter={i === index}
+            isTouch={isTouch}
             onClick={() => {
               if (drag.current.moved) return;
               if (i === index) onOpen(i);
